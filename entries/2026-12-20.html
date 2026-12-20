@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>原神冒险阅历的分段陡增曲线 · 数值日拆</title>
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="site-head">
+  <a class="brand" href="../index.html">数值日拆</a>
+  <span class="brand-sub">每日一个小点</span>
+</header>
+<main class="wrap entry">
+  <a class="back" href="../index.html">← 返回全部条目</a>
+  <p class="kicker">2026-12-20 · 《原神》 · 升级与成长曲线</p>
+  <h1>原神冒险阅历的分段陡增曲线</h1>
+  <p class="lede">拆解冒险等阶阅历需求在20、40、50级的阶梯式断点设计</p>
+
+  <section>
+    <h2 class="sec-title"><span class="sec-num">01</span>今日拆解 · 冒险等阶升级阅历的分段阶梯曲线</h2>
+    <h3>摆事实与数字</h3>
+<p>《原神》的账号等级称为「冒险等阶」，升级需要消耗「冒险阅历」<sup class="cite"><a href="#src-1">1</a></sup>。根据 BWIKI 整理的「冒险等阶阅历需求表」，升到满级（60级）累计需要 1880200 点阅历<sup class="cite"><a href="#src-1">1</a></sup>。</p>
+<p>来源1给出了每日固定获取阅历的推演公式：升级所需阅历÷（每日委托阅历 + 每日消耗树脂获得的阅历）<sup class="cite"><a href="#src-1">1</a></sup>。其中每日委托及额外奖励固定产出 1500 阅历，每日自然恢复 180 树脂，按 1:5 比例转化为 900 阅历，即日固定产出为 2400 阅历<sup class="cite"><a href="#src-1">1</a></sup>。</p>
+<p>从阅历差值（即当前级与上一级需求之差）可以看出明显的分段：
+- 1~15级：单级阅历差值在 100~125 之间波动<sup class="cite"><a href="#src-1">1</a></sup>
+- 16级：阅历差值突然增至 375<sup class="cite"><a href="#src-1">1</a></sup>
+- 19~20级：差值降至 50<sup class="cite"><a href="#src-1">1</a></sup>
+- 20~21级：差值猛增至 600<sup class="cite"><a href="#src-1">1</a></sup>
+- 39~40级：差值从 300 跳升至 1925<sup class="cite"><a href="#src-1">1</a></sup>
+- 49~50级：差值从 950 跳升至 7200<sup class="cite"><a href="#src-1">1</a></sup>
+- 50级以后：单级差值回落至 2400<sup class="cite"><a href="#src-1">1</a></sup></p>
+<p>此外，当冒险等阶达到上限后，溢出的冒险阅历将会以 1:10 的比例转化为摩拉（游戏内基础货币）<sup class="cite"><a href="#src-1">1</a></sup>。</p>
+<h3>分析设计意图与得失</h3>
+<p>从上述数字推测，该曲线并非平滑的多项式曲线，而是典型的「分段阶梯式」设计。在 20级、40级、50级这三个节点，阅历需求出现了陡增。推测其意图是为了对齐游戏内的「角色突破」机制：这些节点通常是玩家需要提升世界等级、面临强度压力的门槛。通过拉高阅历需求，迫使玩家在此阶段放慢进度，去消耗资源培养角色或探索地图积攒宝箱阅历。</p>
+<p>而在 50级之后，虽然差值固定在 2400，但由于玩家已耗尽一次性探索阅历来源，此时恰好等于每日固定产出。这意味着玩家进入了纯长线养成的收菜期。</p>
+<h3>结论</h3>
+<p>《原神》的冒险阅历曲线通过在特定突破等级设置「需求差值断崖」，精准控制了玩家的停留节奏，将免费探索资源的消耗与付费/长线养成阶段进行了硬隔离。</p>
+  </section>
+
+  <section>
+    <h2 class="sec-title"><span class="sec-num">02</span>今日可复现玩法 · 熔炉阶梯</h2>
+    <p class="oneliner">用阶梯式断点控制生产节奏的资源管理肉鸽</p>
+    <h3>核心循环</h3>
+    <p>玩家在一条由多个「节点」组成的熔炉生产线上分配工人数，收集基础矿石并合成高级合金。每一级的合金需求量会在特定节点（第3、6、9级）出现陡增断点，玩家必须在前几级囤积足够的资源或升级熔炉效率才能突破瓶颈。突破断点后，玩家能解锁高倍率的新合成配方，获得更高积分。玩家因此会在「平稳挂机获取」与「卡关焦虑下重新调配工人」之间反复循环，追求在有限回合数内打出最高分。</p>
+    <h3>完整规则</h3>
+    <h3>游戏准备</h3>
+<p>需要一张纸画出10行（代表1-10级熔炉），准备若干硬币或豆子代表矿石与合金，以及一个10面骰子（或普通骰子代替）。</p>
+<h3>玩家动作</h3>
+<ol>
+<li><strong>派遣工人</strong>：每回合玩家有3个行动点，可指派工人去「采矿」（获得矿石）或「冶炼」（将矿石转化为合金）。</li>
+<li><strong>升级熔炉</strong>：消耗当前等级所需的合金量，提升1级熔炉。</li>
+<li><strong>事件结算</strong>：每回合末掷骰子，若点数大于当前熔炉等级，触发一次「炉温波动」，损失1个矿石。</li>
+</ol>
+<h3>资源与限制</h3>
+<ul>
+<li>矿石：基础资源，1个行动点可采2个。</li>
+<li>合金：进阶资源，1个行动点可将3个矿石冶炼成1个合金。</li>
+<li>仓库上限：最多存储15个矿石和10个合金。超出部分转化为1/2的「废渣」（无用途的计分惩罚物）。</li>
+</ul>
+<h3>胜负条件</h3>
+<p>游戏共进行15个回合。15回合结束时，根据熔炉等级和剩余合金计算总分。若能在第10回合前升至10级熔炉，则触发「完美熔炼」额外加分。总分越高越好。</p>
+    <h3>数值框架</h3>
+    <p>以下数值均为<strong>设计值</strong>，旨在复现「阶梯式断点」的体验。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">熔炉等级</th>
+<th style="text-align: left;">升级所需合金</th>
+<th style="text-align: left;">差值</th>
+<th style="text-align: left;">设计意图说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">1级-&gt;2级</td>
+<td style="text-align: left;">2</td>
+<td style="text-align: left;">-</td>
+<td style="text-align: left;">初始起步，快速反馈</td>
+</tr>
+<tr>
+<td style="text-align: left;">2级-&gt;3级</td>
+<td style="text-align: left;">3</td>
+<td style="text-align: left;">1</td>
+<td style="text-align: left;">平滑过渡</td>
+</tr>
+<tr>
+<td style="text-align: left;">3级-&gt;4级</td>
+<td style="text-align: left;">8</td>
+<td style="text-align: left;">5</td>
+<td style="text-align: left;"><strong>第一断点</strong>：逼迫玩家提前囤积合金</td>
+</tr>
+<tr>
+<td style="text-align: left;">4级-&gt;5级</td>
+<td style="text-align: left;">9</td>
+<td style="text-align: left;">1</td>
+<td style="text-align: left;">断点后的喘息期</td>
+</tr>
+<tr>
+<td style="text-align: left;">5级-&gt;6级</td>
+<td style="text-align: left;">10</td>
+<td style="text-align: left;">1</td>
+<td style="text-align: left;">维持平稳产线</td>
+</tr>
+<tr>
+<td style="text-align: left;">6级-&gt;7级</td>
+<td style="text-align: left;">20</td>
+<td style="text-align: left;">10</td>
+<td style="text-align: left;"><strong>第二断点</strong>：必须依靠高等级熔炉的冶炼加成</td>
+</tr>
+<tr>
+<td style="text-align: left;">7级-&gt;8级</td>
+<td style="text-align: left;">22</td>
+<td style="text-align: left;">2</td>
+<td style="text-align: left;">小幅上升</td>
+</tr>
+<tr>
+<td style="text-align: left;">8级-&gt;9级</td>
+<td style="text-align: left;">25</td>
+<td style="text-align: left;">3</td>
+<td style="text-align: left;">攒资源准备冲刺</td>
+</tr>
+<tr>
+<td style="text-align: left;">9级-&gt;10级</td>
+<td style="text-align: left;">50</td>
+<td style="text-align: left;">25</td>
+<td style="text-align: left;"><strong>第三断点</strong>：极限卡点，考验全程运营</td>
+</tr>
+</tbody>
+</table>
+<p><strong>关键公式与初始值</strong>：
+- 采矿产出：<code>基础2 + Floor(熔炉等级/3)</code>（设计值，随等级提升采矿效率）
+- 冶炼转化：<code>3矿石 = 1合金 + Floor(熔炉等级/4)合金</code>（设计值，高等级熔炉有额外产出）
+- 库存上限：<code>10 + 熔炉等级*2</code>（设计值，缓解前期断点卡死问题）</p>
+<p><strong>调整方向</strong>：如果测试中发现玩家在第3级卡死超过3回合，可下调断点差值（如8降至7），或提高冶炼加成系数。</p>
+    <h3>怎么验证可复现</h3>
+    <h3>验证方法</h3>
+<p>使用 Excel 或纸笔构建原型，进行至少3局单人模拟测试。</p>
+<h3>验证指标</h3>
+<ol>
+<li><strong>卡关时长</strong>：观察玩家在3级、6级、9级这三个断点处停留的回合数。通过标准：停留2-3回合，若超过4回合说明断点数值过高，需下调所需合金或提升冶炼加成。</li>
+<li><strong>资源溢出率</strong>：记录转化为废渣的次数。通过标准：每局不超过2次，否则说明仓库初始值（10）过小。</li>
+<li><strong>节奏感</strong>：15回合内是否能恰好达到9-10级。如果第10回合就已满级，说明整体数值偏低，需上调平滑期的合金需求。</li>
+</ol>
+  </section>
+
+  <section>
+    <h2 class="sec-title"><span class="sec-num">03</span>来源</h2>
+    <ol class="source-list">
+<li id="src-1"><a href="https://wiki.biligame.com/ys/%E5%86%92%E9%99%A9%E7%AD%89%E9%98%B6" target="_blank" rel="noopener">冒险等阶 - 原神WIKI_BWIKI_哔哩哔哩</a><span class="src-host">wiki.biligame.com</span></li>
+<li id="src-2"><a href="https://www.taptap.cn/app/168332" target="_blank" rel="noopener">原神 - TapTap</a><span class="src-host">www.taptap.cn</span></li>
+    </ol>
+  </section>
+
+  <footer class="foot">
+    <p>数值日拆 · 自动生成于 2026-12-20 22:08（北京时间） · 模型 glm-4.7</p>
+    <p>内容由自动管线基于上列公开来源生成；引自来源的数字请在原文中核对。</p>
+  </footer>
+</main>
+</body>
+</html>
