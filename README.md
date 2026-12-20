@@ -44,6 +44,10 @@ gh workflow run daily.yml -R xuehai3-cyber/numeric-daily
 gh run list -R xuehai3-cyber/numeric-daily --limit 5
 ```
 
+## 设计
+
+页面用 design-taste-frontend（tasteskill 2.5.1）套件：`assets/` 下的 `system.css`、`system.js`、`ui/`、`motion/`、`layout/`、`backgrounds/`、`icons/`、`moments/` 是套件原样拷入的文件，不要手改；本站自己的样式只在 `assets/page.css`。配色 putty-black-teal、字体 Instrument Sans、hero 是 statement、导航 nav--centre、按钮 arrow、页脚 footer--dark、滚动高亮 moment 是 word-highlight。
+
 ## 改题池
 
 编辑 `data/queue.json` 的 `games` / `point_types` 并提交推送，下一次运行生效。

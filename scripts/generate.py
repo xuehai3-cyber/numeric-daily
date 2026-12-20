@@ -331,6 +331,27 @@ def write_entry(game, ptype, sources):
 
 CITE_RE = re.compile(r"\[来源(\d+)\]")
 
+SITE_DESC = ("每天拆一个游戏数值小点，再设计一个可复现的原创玩法；"
+             "拆解里的数字都标了来源，北京时间 08:10 自动更新。")
+
+ROOT_STYLE = """:root {
+  --p-bg: #dedad3; --p-surface: #d3cec6; --p-ink: #0a0a0a; --p-muted: #55514c;
+  --p-accent: #256f82; --p-accent-ink: #ffffff; --p-action: #256f82; --p-action-ink: #ffffff;
+  --p-inv-bg: #0a0a0a; --p-inv-surface: #151515; --p-inv-ink: #dedad3; --p-inv-muted: #84827e;
+  --p-inv-accent: #256f82; --p-inv-accent-ink: #ffffff; --p-inv-action: #256f82; --p-inv-action-ink: #ffffff;
+  --font-display: "Instrument Sans", system-ui, sans-serif;
+  --font-text: "Instrument Sans", system-ui, sans-serif;
+  --display-weight: 400;
+  --display-tracking: -0.028em;
+  --display-tracking-xl: -0.036em;
+  --display-stretch: 96%;
+  --ly-scale: 1.04;
+}"""
+
+ARROW_SVG = ('<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true">'
+             '<path class="m-arrow__stem" d="M1 6h8"/>'
+             '<path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg>')
+
 
 def md2html(text):
     return md_lib.markdown(text or "", extensions=["tables", "fenced_code", "sane_lists"])
@@ -345,103 +366,298 @@ def apply_cites(html_text, n_sources):
     return CITE_RE.sub(rep, html_text)
 
 
-def page_shell(title_html, body_html, root="."):
+def page_shell(title, desc, body_html, root=".", with_moment=False):
+    r = root
+    moment_head = ""
+    if with_moment:
+        moment_head = (
+            "<script>document.documentElement.classList.add('mo-js');"
+            "setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>\n"
+            f'<link rel="modulepreload" href="{r}/assets/moments/moments.js">\n'
+            f'<link rel="modulepreload" href="{r}/assets/moments/lib.js">\n'
+            f'<link rel="modulepreload" href="{r}/assets/moments/word-highlight/moment.js">\n'
+        )
     return f"""<!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-type="service" data-radius="soft" data-buttons="arrow" data-motion>
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{title_html}</title>
-<link rel="icon" href="{root}/assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="{root}/assets/style.css">
-</head>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{esc(title)}</title>
+<meta name="description" content="{esc(desc)}">
+<meta property="og:type" content="website">
+<meta property="og:title" content="{esc(title)}">
+<meta property="og:description" content="{esc(desc)}">
+<meta property="og:image" content="https://xuehai3-cyber.github.io/numeric-daily/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="{r}/assets/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#dedad3">
+<meta name="site-kind" content="other">
+<meta name="page-type" content="service">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{r}/assets/system.css">
+<link rel="stylesheet" href="{r}/assets/ui/cards.css">
+<link rel="stylesheet" href="{r}/assets/motion/motion.css">
+<link rel="stylesheet" href="{r}/assets/backgrounds/backgrounds.css">
+<link rel="stylesheet" href="{r}/assets/layout/layout.css">
+<link rel="stylesheet" href="{r}/assets/icons/icon.css">
+<link rel="stylesheet" href="{r}/assets/page.css">
+<style>
+{ROOT_STYLE}
+</style>
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+{moment_head}</head>
 <body>
-<header class="site-head">
-  <a class="brand" href="{root}/index.html">{SITE_NAME}</a>
-  <span class="brand-sub">每日一个小点</span>
-</header>
 {body_html}
+<script type="module" src="{r}/assets/system.js"></script>
+<script type="module" src="{r}/assets/motion/motion.js"></script>
+<script type="module" src="{r}/assets/layout/layout.js"></script>
 </body>
 </html>
 """
 
 
+def nav_html(latest_date, inner=False):
+    if inner:
+        home = "../index.html"
+        href = lambda a: f"{home}#{a}"
+        latest_href = f"{latest_date}.html"
+        logo = home
+    else:
+        href = lambda a: f"#{a}"
+        latest_href = f"entries/{latest_date}.html"
+        logo = "#top"
+    return f"""<header class="nav nav--centre">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">跳到正文</a>
+    <a class="nav__logo" href="{logo}">{SITE_NAME}</a>
+    <nav class="nav__links" aria-label="主导航">
+      <div class="nav__item"><a class="nav__link" href="{href('issues')}">往期</a></div>
+      <div class="nav__item"><a class="nav__link" href="{href('how')}">方法</a></div>
+      <div class="nav__item"><a class="nav__link" href="{href('rule')}">纪律</a></div>
+    </nav>
+    <div class="nav__actions">
+      <a class="btn btn--primary" href="{latest_href}">读最新一期</a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="菜单">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>"""
+
+
+def footer_html(latest_date, inner=False):
+    if inner:
+        home = "../index.html"
+        href = lambda a: f"{home}#{a}"
+        latest_href = f"{latest_date}.html"
+        logo = home
+    else:
+        href = lambda a: f"#{a}"
+        latest_href = f"entries/{latest_date}.html"
+        logo = "#top"
+    return f"""<footer class="footer closing footer--dark ground-inverse" id="contact" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta close--type">
+      <div class="section-head">
+        <h2 id="close-h">今天的一期已经上线</h2>
+        <p>每天北京时间 08:10 自动更新。</p>
+      </div>
+      <a class="btn btn--primary btn--xl btn--wide" href="{latest_href}">读最新一期{ARROW_SVG}</a>
+    </div>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-4 stack-4">
+          <a class="nav__logo" href="{logo}">{SITE_NAME}</a>
+          <p class="footer__lede">每天一个游戏数值小点和一份可复现玩法。</p>
+        </div>
+        <div class="span-2 footer__col">
+          <h3>本页</h3>
+          <ul>
+            <li><a href="{href('issues')}">往期</a></li>
+            <li><a href="{href('how')}">方法</a></li>
+            <li><a href="{href('rule')}">纪律</a></li>
+          </ul>
+        </div>
+        <div class="span-2 footer__col">
+          <h3>栏目</h3>
+          <ul>
+            <li><a href="{latest_href}">最新一期</a></li>
+            <li><a href="{href('issues')}">全部往期</a></li>
+          </ul>
+        </div>
+        <div class="span-4 footer__col">
+          <h3>仓库</h3>
+          <ul>
+            <li><a href="https://github.com/xuehai3-cyber/numeric-daily">GitHub 源码</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer__legal">
+        <span>&copy; 2026 {SITE_NAME}</span>
+        <span>内容由自动管线生成，引用数字请以来源原文为准</span>
+      </div>
+    </div>
+  </div>
+</footer>"""
+
+
 def render_index_page(entries):
-    cards = []
-    for e in entries:
-        cards.append(
-            f'<a class="card" href="entries/{esc(e["date"])}.html">\n'
-            f'  <div class="card-meta"><time>{esc(e["date"])}</time>'
-            f'<span class="tag">《{esc(e["game"])}》 · {esc(e["point_type"])}</span></div>\n'
-            f'  <h2 class="card-title">{esc(e.get("title"))}</h2>\n'
-            f'  <p class="card-sub">{esc(e.get("subtitle"))}</p>\n'
-            f'</a>')
-    body = f"""<main class="wrap">
-  <section class="hero">
-    <p class="hero-mark">每日更新 · 北京时间 08:10</p>
-    <h1>{SITE_NAME}</h1>
-    <p class="hero-lede">每天拆一个游戏的数值小点，再设计一个当天就能开工验证的新玩法。</p>
-    <p class="hero-meta">已更新 {len(entries)} 期</p>
+    n = len(entries)
+    latest = entries[0]["date"] if entries else ""
+    cards = "\n".join(
+        f'        <a class="card issue-card span-6" href="entries/{esc(e["date"])}.html">\n'
+        f'          <p class="t-label muted">{esc(e["date"])} · 《{esc(e["game"])}》 · {esc(e["point_type"])}</p>\n'
+        f'          <h3>{esc(e.get("title"))}</h3>\n'
+        f'          <p>{esc(e.get("subtitle"))}</p>\n'
+        f'        </a>'
+        for e in entries)
+    body = f"""{nav_html(latest)}
+
+<main id="top">
+  <section class="hero hero--statement" data-enter aria-labelledby="hero-h">
+    <div class="wrap"><div class="hero-text hero__in">
+      <div>
+        <h1 id="hero-h">游戏数值拆解：每天一个小点和一个可复现玩法</h1>
+        <p class="hero__lead">每期先抓公开网页原文再写：拆解里的数字都标了来源，来源没有的不写；玩法是一份照着规则就能做出原型的完整文档。</p>
+        <div class="btn-row">
+          <a class="btn btn--primary" href="entries/{latest}.html">读最新一期{ARROW_SVG}</a>
+          <a class="btn btn--secondary" href="#issues">看往期目录</a>
+        </div>
+      </div>
+      <dl class="hero__facts">
+        <div><dt>更新时间</dt><dd>每天 08:10（北京时间）</dd></div>
+        <div><dt>已更新</dt><dd>{n} 期</dd></div>
+        <div><dt>每期内容</dt><dd>拆解 · 玩法 · 来源</dd></div>
+        <div><dt>发布方式</dt><dd>自动生成并上线</dd></div>
+      </dl>
+    </div></div>
   </section>
-  <section class="list">
-{"".join(cards)}
+
+  <section class="section" id="issues" aria-labelledby="issues-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="issues-h">往期目录</h2>
+        <p class="t-lead muted">共 {n} 期，每天北京时间 08:10 加一期。</p>
+      </div>
+      <div class="grid">
+{cards}
+      </div>
+    </div>
   </section>
-  <footer class="foot">
-    <p>{SITE_NAME} · 内容由自动管线结合公开来源生成，引用数字请以来源原文为准。</p>
-  </footer>
-</main>"""
-    return page_shell(SITE_NAME, body, root=".")
+
+  <section class="section" id="how" aria-labelledby="how-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="how-h">每期怎么做</h2>
+        <p class="t-lead muted">从选题到上线四步，全程无人值守。</p>
+      </div>
+      <div class="grid">
+        <div class="step span-3">
+          <span class="step-num">01</span>
+          <h3>选题轮换</h3>
+          <p>按日期在「游戏 × 数值小点」题池里轮换，写过的组合不再重复。</p>
+        </div>
+        <div class="step span-3">
+          <span class="step-num">02</span>
+          <h3>抓取原文</h3>
+          <p>模型先提候选来源，搜索补位；抓公开网页正文，表格转成分列文本。</p>
+        </div>
+        <div class="step span-3">
+          <span class="step-num">03</span>
+          <h3>写作</h3>
+          <p>拆解只依据抓到的原文写，数字标出处；玩法另写一份原创规则文档。</p>
+        </div>
+        <div class="step span-3">
+          <span class="step-num">04</span>
+          <h3>发布</h3>
+          <p>写入仓库并自动提交，网页随即更新；抓不到可用来源就放弃当天。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section statement" id="rule" aria-labelledby="rule-h" data-moment="word-highlight">
+    <div class="wrap">
+      <p class="t-label" id="rule-h">数据纪律</p>
+      <p class="mo-wh__text">拆解里的每个数字都标了来源；来源没有的不写，推演必须写明。玩法里的数字是<strong>设计值</strong>，和真实数据分开。</p>
+    </div>
+  </section>
+</main>
+
+{footer_html(latest)}"""
+    return page_shell(f"{SITE_NAME}：每天拆一个游戏数值小点", SITE_DESC, body, root=".", with_moment=True)
 
 
-def render_entry_page(e):
+def render_entry_page(e, latest_date):
     sources = e.get("sources") or []
     n = len(sources)
     gp = e.get("gameplay") or {}
     teardown_html = apply_cites(md2html(e.get("teardown_md")), n)
     src_items = "\n".join(
-        f'<li id="src-{i}"><a href="{esc(s.get("url"))}" target="_blank" rel="noopener">'
+        f'          <li id="src-{i}"><a href="{esc(s.get("url"))}" target="_blank" rel="noopener">'
         f'{esc(s.get("title") or s.get("url"))}</a>'
         f'<span class="src-host">{esc(urlparse(s.get("url", "")).netloc)}</span></li>'
         for i, s in enumerate(sources, 1))
     meta = e.get("meta") or {}
     generated = esc(meta.get("generated_at", "")[:16].replace("T", " "))
-    body = f"""<main class="wrap entry">
-  <a class="back" href="../index.html">← 返回全部条目</a>
-  <p class="kicker">{esc(e.get("date"))} · 《{esc(e.get("game"))}》 · {esc(e.get("point_type"))}</p>
-  <h1>{esc(e.get("title"))}</h1>
-  <p class="lede">{esc(e.get("subtitle"))}</p>
+    desc = (e.get("subtitle") or SITE_DESC)[:100]
+    body = f"""{nav_html(latest_date, inner=True)}
 
-  <section>
-    <h2 class="sec-title"><span class="sec-num">01</span>今日拆解 · {esc(e.get("point_name", ""))}</h2>
-    {teardown_html}
-  </section>
-
-  <section>
-    <h2 class="sec-title"><span class="sec-num">02</span>今日可复现玩法 · {esc(gp.get("name", ""))}</h2>
-    <p class="oneliner">{esc(gp.get("one_liner", ""))}</p>
-    <h3>核心循环</h3>
-    {md2html(gp.get("core_loop"))}
-    <h3>完整规则</h3>
-    {md2html(gp.get("rules_md"))}
-    <h3>数值框架</h3>
-    {md2html(gp.get("numbers_md"))}
-    <h3>怎么验证可复现</h3>
-    {md2html(gp.get("validation_md"))}
-  </section>
-
-  <section>
-    <h2 class="sec-title"><span class="sec-num">03</span>来源</h2>
-    <ol class="source-list">
+<main id="top">
+  <article class="entry">
+    <header class="entry__head">
+      <div class="wrap">
+        <p class="t-label entry__kicker">{esc(e.get("date"))} · 《{esc(e.get("game"))}》 · {esc(e.get("point_type"))}</p>
+        <h1 class="entry__title">{esc(e.get("title"))}</h1>
+        <p class="entry__lede">{esc(e.get("subtitle"))}</p>
+        <p class="t-small muted entry__meta">今日可复现玩法：{esc(gp.get("name", ""))} · {esc(gp.get("one_liner", ""))}</p>
+      </div>
+    </header>
+    <div class="wrap entry__body">
+      <section class="entry__sec">
+        <h2 class="entry__h2">01 · 今日拆解：{esc(e.get("point_name", ""))}</h2>
+        <div class="prose">
+{teardown_html}
+        </div>
+      </section>
+      <section class="entry__sec">
+        <h2 class="entry__h2">02 · 今日可复现玩法：{esc(gp.get("name", ""))}</h2>
+        <p class="entry__oneliner">{esc(gp.get("one_liner", ""))}</p>
+        <div class="entry__sub">
+          <h3>核心循环</h3>
+          <div class="prose">{md2html(gp.get("core_loop"))}</div>
+        </div>
+        <div class="entry__sub">
+          <h3>完整规则</h3>
+          <div class="prose">{md2html(gp.get("rules_md"))}</div>
+        </div>
+        <div class="entry__sub">
+          <h3>数值框架</h3>
+          <div class="prose">{md2html(gp.get("numbers_md"))}</div>
+        </div>
+        <div class="entry__sub">
+          <h3>怎么验证可复现</h3>
+          <div class="prose">{md2html(gp.get("validation_md"))}</div>
+        </div>
+      </section>
+      <section class="entry__sec">
+        <h2 class="entry__h2">03 · 来源</h2>
+        <ol class="source-list">
 {src_items}
-    </ol>
-  </section>
+        </ol>
+      </section>
+      <div class="entry__foot">
+        <p class="t-small muted">{SITE_NAME} · 自动生成于 {generated}（北京时间） · 模型 {esc(meta.get("model", ""))}</p>
+        <p class="t-small muted">内容由自动管线基于上列公开来源生成；引自来源的数字请在原文中核对。</p>
+      </div>
+    </div>
+  </article>
+</main>
 
-  <footer class="foot">
-    <p>{SITE_NAME} · 自动生成于 {generated}（北京时间） · 模型 {esc(meta.get("model", ""))}</p>
-    <p>内容由自动管线基于上列公开来源生成；引自来源的数字请在原文中核对。</p>
-  </footer>
-</main>"""
-    return page_shell(f'{e.get("title")} · {SITE_NAME}', body, root="..")
+{footer_html(latest_date, inner=True)}"""
+    return page_shell(f'{e.get("title")} · {SITE_NAME}', desc, body, root="..", with_moment=False)
 
 
 def render_site():
@@ -452,9 +668,10 @@ def render_site():
         except Exception as ex:
             log(f"[warn] 跳过 {p.name}：{ex}")
     entries.sort(key=lambda e: e.get("date", ""), reverse=True)
+    latest = entries[0]["date"] if entries else ""
     ENTRY_PAGES.mkdir(parents=True, exist_ok=True)
     for e in entries:
-        (ENTRY_PAGES / f"{e['date']}.html").write_text(render_entry_page(e), encoding="utf-8")
+        (ENTRY_PAGES / f"{e['date']}.html").write_text(render_entry_page(e, latest), encoding="utf-8")
     (ROOT / "index.html").write_text(render_index_page(entries), encoding="utf-8")
     log(f"[site] index.html + {len(entries)} 篇条目页已渲染")
 
