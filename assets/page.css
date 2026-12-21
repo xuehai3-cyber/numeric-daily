@@ -36,8 +36,8 @@
 /* markdown 正文 */
 .prose { margin-top: var(--s-5); font-size: var(--t-body); line-height: 1.8; }
 .prose > * + * { margin-top: var(--s-4); }
-.prose h3 { font-size: var(--t-card); line-height: 1.4; margin-top: var(--s-6); }
-.prose h4 { font-size: var(--t-body); font-weight: 500; margin-top: var(--s-5); }
+.prose h3 { font-size: var(--t-h3); line-height: 1.35; margin-top: var(--s-7); }
+.prose h4 { font-size: var(--t-card); font-weight: 500; line-height: 1.4; margin-top: var(--s-6); }
 .prose p { max-width: 62ch; }
 .prose ul, .prose ol { padding-left: 1.5em; }
 .prose li + li { margin-top: var(--s-2); }

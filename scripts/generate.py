@@ -68,8 +68,9 @@ WRITER_SYSTEM = """你是一位资深游戏数值策划，正在为一个叫「�
 4. 来源没写过的机制名、事件名、术语不要臆造；来源没有的解释性推测请写成「推测」语气。
 5. 来源里的表格会以「|」分列给出，第一行通常是表头。引用表格数字前先对清表头与行列的对应关系；对不上或拿不准的，宁可不写这个数字。
 6. 说人话。不用营销腔、不堆形容词；中文术语第一次出现时用一句大白话解释。
-7. 玩法是原创新设计，不要照搬来源里提到的现有玩法。玩法里的数字属于「设计值」，不必来自来源，但要在数值框架里标明是设计值，并给出初始值和调整方向。
-8. 只输出一个 JSON 对象，不要输出 JSON 以外的任何文字，不要用代码块包起来。字段如下：
+7. Markdown 排版：小标题统一用「###」（不要用 ## 或 #）；列表每项单独一行、以「- 」开头，列表前后各空一行。
+8. 玩法是原创新设计，不要照搬来源里提到的现有玩法。玩法里的数字属于「设计值」，不必来自来源，但要在数值框架里标明是设计值，并给出初始值和调整方向。
+9. 只输出一个 JSON 对象，不要输出 JSON 以外的任何文字，不要用代码块包起来。字段如下：
 {"title": "条目标题，≤24字，具体不夸张", "subtitle": "一句话副标题，说清这篇拆出了什么", "point_name": "今天数值小点的具体名字，如「角色升级经验曲线的分段设计」", "teardown_md": "拆解正文（Markdown），500~1200 字：先摆事实和数字（带 [来源n]），再分析这样设计的意图与得失，最后一句结论；可用小标题/表格/列表", "gameplay": {"name": "玩法名，≤12字", "one_liner": "一句话说清卖点", "core_loop": "核心循环（Markdown）150~300字：玩家反复做什么、为什么还想再做一次", "rules_md": "完整规则（Markdown）400~800字：照这份规则就能开玩，写清玩家动作、资源与限制、胜负条件", "numbers_md": "数值框架（Markdown）300~600字：关键数值与公式，用表格给出初始值/取值范围/调整方向，标明是设计值", "validation_md": "怎么验证可复现（Markdown）150~300字：用纸面/表格/网页最小原型验证哪些问题、跑几局、看什么指标算通过"}}"""
 
 
@@ -353,8 +354,27 @@ ARROW_SVG = ('<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true">'
              '<path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg>')
 
 
+LIST_RE = re.compile(r"^(\s*)([-*+] |\d+[.、] )")
+
+
+def normalize_lists(text):
+    """Python-Markdown 要求列表前有空行，否则整串被当成普通段落；这里自动补空行。"""
+    out = []
+    for ln in (text or "").splitlines():
+        if (LIST_RE.match(ln) and out and out[-1].strip()
+                and not LIST_RE.match(out[-1])
+                and not out[-1].lstrip().startswith(("#", "|"))):
+            out.append("")
+        out.append(ln)
+    return "\n".join(out)
+
+
 def md2html(text):
-    return md_lib.markdown(text or "", extensions=["tables", "fenced_code", "sane_lists"])
+    html_text = md_lib.markdown(normalize_lists(text), extensions=["tables", "fenced_code", "sane_lists"])
+    # 正文里的小标题统一降级：模型写的 ## → h3、### → h4，避免和「01 · 今日拆解」等栏目 h2 同级
+    for src, dst in ((5, 6), (4, 5), (3, 4), (2, 3), (1, 3)):
+        html_text = html_text.replace(f"<h{src}>", f"<h{dst}>").replace(f"</h{src}>", f"</h{dst}>")
+    return html_text
 
 
 def apply_cites(html_text, n_sources):
