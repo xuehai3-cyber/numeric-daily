@@ -22,7 +22,7 @@ import re
 import sys
 import time
 from pathlib import Path
-from urllib.parse import urlparse
+from urllib.parse import quote, urljoin, urlparse
 
 import markdown as md_lib
 import requests
@@ -227,18 +227,22 @@ def serialize_table(tbl):
 def fetch_page(url):
     try:
         r = requests.get(url, headers=UA, timeout=20, allow_redirects=True)
-    except Exception:
+    except Exception as ex:
+        log(f"  [抓取失败] {url[:80]}：{type(ex).__name__} {str(ex)[:70]}")
         return None
     if r.status_code != 200:
+        log(f"  [抓取失败] {url[:80]}：HTTP {r.status_code}")
         return None
     ctype = (r.headers.get("content-type") or "").lower()
     if "html" not in ctype and "text" not in ctype:
+        log(f"  [抓取失败] {url[:80]}：不是网页（{ctype[:30]}）")
         return None
     if not r.encoding or r.encoding.lower() in ("iso-8859-1", "ascii"):
         r.encoding = r.apparent_encoding or "utf-8"
     try:
         soup = BeautifulSoup(r.text, "html.parser")
-    except Exception:
+    except Exception as ex:
+        log(f"  [抓取失败] {url[:80]}：解析出错 {type(ex).__name__}")
         return None
     for tag in soup(["script", "style", "noscript", "nav", "footer", "header", "svg", "iframe", "form"]):
         tag.decompose()
@@ -251,8 +255,60 @@ def fetch_page(url):
     lines = [ln for ln in lines if len(ln) >= 6]
     text = re.sub(r"\n{2,}", "\n", "\n".join(lines))
     if len(text) < 300:
+        log(f"  [抓取失败] {url[:80]}：正文太短（{len(text)} 字）")
         return None
     return {"title": title[:80], "text": text[:12000]}
+
+
+SYN_KEYWORDS = {
+    "付费": ["充值", "首充", "礼包", "商城"],
+    "定价": ["价格", "礼包", "商城"],
+    "抽卡": ["抽卡", "卡池", "保底"],
+    "概率": ["概率", "卡池"],
+    "成长": ["升级", "等级", "经验"],
+    "经济": ["商店", "兑换", "资源"],
+    "战斗": ["伤害", "攻击"],
+    "体力": ["体力"],
+    "奖励": ["奖励"],
+    "关卡": ["关卡"],
+    "任务": ["任务"],
+    "膨胀": ["数值"],
+    "掉落": ["掉落"],
+    "签到": ["签到"],
+    "排行": ["排行"],
+}
+
+
+def topic_keywords(ptype):
+    kw = [t for t in re.split(r"[与和、（）()\s]+", ptype) if t]
+    for trig, words in SYN_KEYWORDS.items():
+        if trig in ptype:
+            kw.extend(words)
+    out = []
+    for k in kw:
+        if k not in out:
+            out.append(k)
+    return out[:5]
+
+
+def wiki_search_links(base_url, keyword, limit=4):
+    """MediaWiki 站内搜索（哔哩哔哩 wiki 等）：拿结果页标题链接当候选来源"""
+    u = base_url.rstrip("/") + "/index.php?search=" + quote(keyword)
+    try:
+        r = requests.get(u, headers=UA, timeout=20)
+    except Exception:
+        return []
+    if r.status_code != 200:
+        return []
+    soup = BeautifulSoup(r.text, "html.parser")
+    out = []
+    for a in soup.select(".mw-search-result-heading a"):
+        href = urljoin(u, a.get("href", ""))
+        if href.startswith("http"):
+            out.append({"title": a.get_text(" ", strip=True), "url": href})
+        if len(out) >= limit:
+            break
+    return out
 
 
 def discover_sources(game, ptype, date_str):
@@ -282,29 +338,61 @@ def discover_sources(game, ptype, date_str):
 
     base_name = re.split(r"[：:（(]", game)[0].strip()
     sources, seen, host_count, tried = [], set(), {}, 0
-    for c in candidates:
-        u = norm_url(c["url"])
-        if u in seen:
-            continue
-        seen.add(u)
-        host = urlparse(u).netloc
-        if host_count.get(host, 0) >= 2:
-            continue
-        if tried >= 14 or len(sources) >= 5:
-            break
-        tried += 1
-        page = fetch_page(u)
-        if not page:
-            continue
-        title = page["title"] or c["title"] or u
-        hay = title + "\n" + page["text"]
-        if game not in hay and base_name not in hay:
-            log(f"  [过滤] 页面不含《{game}》相关内容：{u[:70]}")
-            continue
-        host_count[host] = host_count.get(host, 0) + 1
-        sources.append({"title": title, "url": u, "text": page["text"][:5500]})
-        log(f"  [源{len(sources)}] {title[:36]} | {u[:90]}（{len(page['text'])}字）")
-        time.sleep(0.3)
+
+    def try_candidates(cands, budget):
+        nonlocal tried
+        for c in cands:
+            u = norm_url(c["url"])
+            if u in seen:
+                continue
+            seen.add(u)
+            host = urlparse(u).netloc
+            if host_count.get(host, 0) >= 2:
+                continue
+            if tried >= budget or len(sources) >= 5:
+                break
+            tried += 1
+            page = fetch_page(u)
+            if not page:
+                continue
+            title = page["title"] or c["title"] or u
+            hay = title + "\n" + page["text"]
+            if game not in hay and base_name not in hay:
+                log(f"  [过滤] 页面不含《{game}》相关内容：{u[:70]}")
+                continue
+            host_count[host] = host_count.get(host, 0) + 1
+            sources.append({"title": title, "url": u, "text": page["text"][:5500]})
+            log(f"  [源{len(sources)}] {title[:36]} | {u[:90]}（{len(page['text'])}字）")
+            time.sleep(0.3)
+
+    try_candidates(candidates, 14)
+
+    if len(sources) < 2:
+        log(f"  [补] 第一轮只抓到 {len(sources)} 个来源，换路再试")
+        extra = []
+        # 1) 对候选里的 wiki 站点做站内搜索（MediaWiki 接口）
+        for c in candidates[:8]:
+            p = urlparse(c["url"])
+            if ("wiki" in p.netloc or "gamekee" in p.netloc) and not p.query:
+                base = f"{p.scheme}://{p.netloc}{p.path if p.path.endswith('/') else p.path + '/'}"
+                for kw in topic_keywords(ptype)[:3]:
+                    extra.extend(wiki_search_links(base, kw))
+            if len(extra) >= 12:
+                break
+        # 2) 让模型换一批 URL（含可海外访问的 fandom 等）
+        try:
+            tried_urls = [s["url"] for s in sources] + [c["url"] for c in candidates[:6]]
+            prompt2 = prompt + ("\n\n第一次给的这些 URL 打不开或不存在：" + "、".join(tried_urls[:6])
+                                + "。请换一批不同的 URL（比如 fandom.com 的英文 Wiki、其他能直接打开的页面），"
+                                  "同样只输出 JSON 数组。")
+            arr2 = ask_json(DISCOVER_SYSTEM, prompt2, max_tokens=2000,
+                            check=lambda o: isinstance(o, list))
+            for it in arr2:
+                if isinstance(it, dict) and isinstance(it.get("url"), str) and it["url"].startswith("http"):
+                    extra.append({"title": str(it.get("title") or ""), "url": it["url"]})
+        except SystemExit as ex:
+            log(f"  [ai] 第二轮候选失败：{ex}")
+        try_candidates(extra, 24)
     return sources
 
 
