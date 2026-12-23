@@ -46,7 +46,13 @@ gh run list -R xuehai3-cyber/numeric-daily --limit 5
 
 ## 设计
 
-页面用 design-taste-frontend（tasteskill 2.5.1）套件：`assets/` 下的 `system.css`、`system.js`、`ui/`、`motion/`、`layout/`、`backgrounds/`、`icons/`、`moments/` 是套件原样拷入的文件，不要手改；本站自己的样式只在 `assets/page.css`。配色 putty-black-teal、字体 Instrument Sans、hero 是 statement、导航 nav--centre、按钮 arrow、页脚 footer--dark、滚动高亮 moment 是 word-highlight。
+主题「G1 夜巷喷漆」：深灰水泥墙底 + 荧光绿主色 #c6ff2e + 荧光粉/青点缀，样式全在 `assets/g1.css`。
+
+- `index.html` 首页：大标题 + 期号、往期卡片、工具箱入口、四步方法、纪律横条
+- `entries/<日期>.html` 条目页：今日拆解 / 可复现玩法 / 来源
+- `dex.html` 数值图鉴（交互）：左列表可搜可筛，右侧数据面板（引用来源 / 角标数 / 字数条）+ 拆解 / 玩法 / 来源三个页签
+- `cards.html` 玩法卡牌库（交互）：每期一张玩法卡，可搜索、可收藏（localStorage）、点开弹层看规则
+- 交互脚本 `assets/app.js`（无依赖）；数据 JSON 内嵌在 dex/cards 页里，由 `scripts/generate.py` 每次渲染时生成
 
 ## 改题池
 
