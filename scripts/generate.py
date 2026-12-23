@@ -293,22 +293,39 @@ def topic_keywords(ptype):
 
 def wiki_search_links(base_url, keyword, limit=4):
     """MediaWiki 站内搜索（哔哩哔哩 wiki 等）：拿结果页标题链接当候选来源"""
-    u = base_url.rstrip("/") + "/index.php?search=" + quote(keyword)
-    try:
-        r = requests.get(u, headers=UA, timeout=20)
-    except Exception:
-        return []
-    if r.status_code != 200:
-        return []
-    soup = BeautifulSoup(r.text, "html.parser")
-    out = []
-    for a in soup.select(".mw-search-result-heading a"):
-        href = urljoin(u, a.get("href", ""))
-        if href.startswith("http"):
-            out.append({"title": a.get_text(" ", strip=True), "url": href})
-        if len(out) >= limit:
-            break
-    return out
+    p = urlparse(base_url)
+    for root in (base_url, f"{p.scheme}://{p.netloc}/"):
+        u = root.rstrip("/") + "/index.php?search=" + quote(keyword)
+        try:
+            r = requests.get(u, headers=UA, timeout=20)
+        except Exception:
+            continue
+        if r.status_code != 200:
+            continue
+        soup = BeautifulSoup(r.text, "html.parser")
+        out = []
+        for a in soup.select(".mw-search-result-heading a"):
+            href = urljoin(u, a.get("href", ""))
+            if href.startswith("http"):
+                out.append({"title": a.get_text(" ", strip=True), "url": href})
+            if len(out) >= limit:
+                break
+        if out:
+            return out
+    return []
+
+
+def wiki_bases(urls):
+    """从一批 URL 里提取 wiki 根地址（如 https://wiki.biligame.com/zzz/）"""
+    bases = []
+    for u in urls:
+        p = urlparse(u)
+        if ("wiki" in p.netloc or "gamekee" in p.netloc) and not p.query:
+            parts = [x for x in p.path.split("/") if x]
+            base = f"{p.scheme}://{p.netloc}/" + (parts[0] + "/" if parts else "")
+            if base not in bases:
+                bases.append(base)
+    return bases
 
 
 def discover_sources(game, ptype, date_str):
@@ -369,30 +386,28 @@ def discover_sources(game, ptype, date_str):
 
     if len(sources) < 2:
         log(f"  [补] 第一轮只抓到 {len(sources)} 个来源，换路再试")
-        extra = []
-        # 1) 对候选里的 wiki 站点做站内搜索（MediaWiki 接口）
-        for c in candidates[:8]:
-            p = urlparse(c["url"])
-            if ("wiki" in p.netloc or "gamekee" in p.netloc) and not p.query:
-                base = f"{p.scheme}://{p.netloc}{p.path if p.path.endswith('/') else p.path + '/'}"
-                for kw in topic_keywords(ptype)[:3]:
-                    extra.extend(wiki_search_links(base, kw))
-            if len(extra) >= 12:
-                break
-        # 2) 让模型换一批 URL（含可海外访问的 fandom 等）
+        round2 = []
         try:
-            tried_urls = [s["url"] for s in sources] + [c["url"] for c in candidates[:6]]
-            prompt2 = prompt + ("\n\n第一次给的这些 URL 打不开或不存在：" + "、".join(tried_urls[:6])
-                                + "。请换一批不同的 URL（比如 fandom.com 的英文 Wiki、其他能直接打开的页面），"
-                                  "同样只输出 JSON 数组。")
+            tried_urls = [c["url"] for c in candidates[:6]]
+            prompt2 = prompt + ("\n\n第一次给的这些 URL 打不开或不存在：" + "、".join(tried_urls)
+                                + "。请换一批不同的 URL；尤其请给出该游戏在 wiki.biligame.com 上的 Wiki 首页地址"
+                                  "（形如 https://wiki.biligame.com/<代号>/ 的根页面，其它百科站根页面也行），"
+                                  "不要猜具体子页面路径。同样只输出 JSON 数组。")
             arr2 = ask_json(DISCOVER_SYSTEM, prompt2, max_tokens=2000,
                             check=lambda o: isinstance(o, list))
             for it in arr2:
                 if isinstance(it, dict) and isinstance(it.get("url"), str) and it["url"].startswith("http"):
-                    extra.append({"title": str(it.get("title") or ""), "url": it["url"]})
+                    round2.append({"title": str(it.get("title") or ""), "url": it["url"]})
         except SystemExit as ex:
             log(f"  [ai] 第二轮候选失败：{ex}")
-        try_candidates(extra, 24)
+        # wiki 站内搜索：从两轮候选里提取 wiki 根地址，用选题关键词搜
+        extra = list(round2)
+        for base in wiki_bases([c["url"] for c in candidates + round2])[:4]:
+            for kw in topic_keywords(ptype)[:3]:
+                extra.extend(wiki_search_links(base, kw))
+            if len(extra) >= 24:
+                break
+        try_candidates(extra, 30)
     return sources
 
 
