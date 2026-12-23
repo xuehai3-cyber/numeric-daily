@@ -3,6 +3,8 @@ name: daily-entry
 on:
   schedule:
     - cron: "10 0 * * *"   # 北京时间每天 08:10（UTC 00:10，避开整点高峰）
+    - cron: "10 4 * * *"   # 北京时间 12:10，当天失败后的重试（已生成则跳过）
+    - cron: "10 8 * * *"   # 北京时间 16:10，再试一次
   workflow_dispatch:
     inputs:
       date:

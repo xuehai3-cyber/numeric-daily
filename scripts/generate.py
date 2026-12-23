@@ -224,14 +224,38 @@ def serialize_table(tbl):
     return "\n".join(rows)
 
 
+def fetch_via_jina(url):
+    """直连被反爬挡住（403/429/567）时的兜底：用公共阅读代理 r.jina.ai 抓一次"""
+    try:
+        r = requests.get("https://r.jina.ai/" + url, headers=UA, timeout=40)
+    except Exception:
+        return None
+    if r.status_code != 200 or len(r.text) < 300:
+        return None
+    title = ""
+    for ln in r.text.splitlines()[:6]:
+        if ln.startswith("Title:"):
+            title = ln.split(":", 1)[1].strip()[:80]
+            break
+    return {"title": title or url, "text": r.text[:12000]}
+
+
 def fetch_page(url):
     try:
         r = requests.get(url, headers=UA, timeout=20, allow_redirects=True)
     except Exception as ex:
         log(f"  [抓取失败] {url[:80]}：{type(ex).__name__} {str(ex)[:70]}")
-        return None
+        j = fetch_via_jina(url)
+        if j:
+            log(f"  [代理抓到] {url[:70]}（{len(j['text'])}字）")
+        return j
     if r.status_code != 200:
         log(f"  [抓取失败] {url[:80]}：HTTP {r.status_code}")
+        if r.status_code in (403, 429, 567):
+            j = fetch_via_jina(url)
+            if j:
+                log(f"  [代理抓到] {url[:70]}（{len(j['text'])}字）")
+            return j
         return None
     ctype = (r.headers.get("content-type") or "").lower()
     if "html" not in ctype and "text" not in ctype:
