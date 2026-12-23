@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="zh-CN" data-type="service" data-radius="soft" data-buttons="arrow" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>方舟信赖点数的阶梯与上限设计 · 数值日拆</title>
+<meta name="description" content="拆解信赖值从8到200%的分段递增规则与数值意图">
+<meta property="og:type" content="website">
+<meta property="og:title" content="方舟信赖点数的阶梯与上限设计 · 数值日拆">
+<meta property="og:description" content="拆解信赖值从8到200%的分段递增规则与数值意图">
+<meta property="og:image" content="https://xuehai3-cyber.github.io/numeric-daily/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#dedad3">
+<meta name="site-kind" content="other">
+<meta name="page-type" content="service">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/system.css">
+<link rel="stylesheet" href="../assets/ui/cards.css">
+<link rel="stylesheet" href="../assets/motion/motion.css">
+<link rel="stylesheet" href="../assets/backgrounds/backgrounds.css">
+<link rel="stylesheet" href="../assets/layout/layout.css">
+<link rel="stylesheet" href="../assets/icons/icon.css">
+<link rel="stylesheet" href="../assets/page.css">
+<style>
+:root {
+  --p-bg: #dedad3; --p-surface: #d3cec6; --p-ink: #0a0a0a; --p-muted: #55514c;
+  --p-accent: #256f82; --p-accent-ink: #ffffff; --p-action: #256f82; --p-action-ink: #ffffff;
+  --p-inv-bg: #0a0a0a; --p-inv-surface: #151515; --p-inv-ink: #dedad3; --p-inv-muted: #84827e;
+  --p-inv-accent: #256f82; --p-inv-accent-ink: #ffffff; --p-inv-action: #256f82; --p-inv-action-ink: #ffffff;
+  --font-display: "Instrument Sans", system-ui, sans-serif;
+  --font-text: "Instrument Sans", system-ui, sans-serif;
+  --display-weight: 400;
+  --display-tracking: -0.028em;
+  --display-tracking-xl: -0.036em;
+  --display-stretch: 96%;
+  --ly-scale: 1.04;
+}
+</style>
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+</head>
+<body>
+<header class="nav nav--centre">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">跳到正文</a>
+    <a class="nav__logo" href="../index.html">数值日拆</a>
+    <nav class="nav__links" aria-label="主导航">
+      <div class="nav__item"><a class="nav__link" href="../index.html#issues">往期</a></div>
+      <div class="nav__item"><a class="nav__link" href="../index.html#how">方法</a></div>
+      <div class="nav__item"><a class="nav__link" href="../index.html#rule">纪律</a></div>
+    </nav>
+    <div class="nav__actions">
+      <a class="btn btn--primary" href="2026-12-23.html">读最新一期</a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="菜单">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+  <article class="entry">
+    <header class="entry__head">
+      <div class="wrap">
+        <p class="t-label entry__kicker">2026-12-23 · 《明日方舟》 · 战斗公式与伤害计算</p>
+        <h1 class="entry__title">方舟信赖点数的阶梯与上限设计</h1>
+        <p class="entry__lede">拆解信赖值从8到200%的分段递增规则与数值意图</p>
+        <p class="t-small muted entry__meta">今日可复现玩法：契约阶梯 · 用分段递增的契约点把短期高频反馈和长期目标绑在一起</p>
+      </div>
+    </header>
+    <div class="wrap entry__body">
+      <section class="entry__sec">
+        <h2 class="entry__h2">01 · 今日拆解：干员信赖点数提升的分段递增设计</h2>
+        <div class="prose">
+<h4>拆解对象</h4>
+<p>《明日方舟》中干员有“信赖值”设定。它外显为百分比，影响该干员的信赖加成属性及附属资料解锁，干员信赖值达到100%后，属性加成达到上限 <sup class="cite"><a href="#src-1">1</a></sup>。内部决定这个百分比的，是“信赖点数” <sup class="cite"><a href="#src-1">1</a></sup>。</p>
+<h4>数字事实</h4>
+<p>来源给出了一张表，表头是“累计信赖点数 | 提升所需点数 | 信赖值” <sup class="cite"><a href="#src-1">1</a></sup>。核对前几行如下：</p>
+<table>
+<thead>
+<tr>
+<th>累计信赖点数</th>
+<th>提升所需点数</th>
+<th>信赖值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>8</td>
+<td>0%</td>
+</tr>
+<tr>
+<td>8</td>
+<td>8</td>
+<td>1%</td>
+</tr>
+<tr>
+<td>16</td>
+<td>12</td>
+<td>2%</td>
+</tr>
+<tr>
+<td>28</td>
+<td>12</td>
+<td>3%</td>
+</tr>
+<tr>
+<td>40</td>
+<td>16</td>
+<td>4%</td>
+</tr>
+<tr>
+<td>56</td>
+<td>16</td>
+<td>5%</td>
+</tr>
+<tr>
+<td>72</td>
+<td>20</td>
+<td>6%</td>
+</tr>
+<tr>
+<td>92</td>
+<td>20</td>
+<td>7%</td>
+</tr>
+</tbody>
+</table>
+<p>从这组数字看，信赖点数不是线性增长的，而是分段递增：从0到1%需要8点，到2%需要额外12点，往后每一档提升所需点数呈阶梯式增加。</p>
+<h4>关键机制与意图</h4>
+<ul>
+<li>玩家通过作战完成后的理智消耗获取信赖点数。3星及以上评价时，获得的信赖点等于消耗理智数；2星及以下评价普通关卡为消耗理智数减1 <sup class="cite"><a href="#src-1">1</a></sup>。</li>
+<li>也就是说，玩家打高理智消耗的关卡，就能等量换到信赖点。推演：一次消耗21理智的关卡，3星通关可给队伍里所有参战干员每人21点信赖点。这是假设，可用游戏内实测验证。</li>
+<li>分段递增带来的直接效果是：前期升信赖很快，几十点就能拉到10%左右；越往后越慢。这能制造前期正反馈，同时把100%上限拉长成中长期目标。</li>
+<li>来源还提到一个细节：助战（借给好友用的干员）的信赖加成，要先将其信赖值除以2再向下取整，只有提供200%信赖值的干员，才能以100%信赖加成的状态供好友使用 <sup class="cite"><a href="#src-1">1</a></sup>。这说明游戏把200%设为信赖点数的真正上限，100%只是属性加成生效上限。</li>
+</ul>
+<h4>结论</h4>
+<p>分段递增加双重上限，既控制了属性加成的发放节奏，又用200%的长线目标留住了玩家在基建和关卡里的反复投入。</p>
+        </div>
+      </section>
+      <section class="entry__sec">
+        <h2 class="entry__h2">02 · 今日可复现玩法：契约阶梯</h2>
+        <p class="entry__oneliner">用分段递增的契约点把短期高频反馈和长期目标绑在一起</p>
+        <div class="entry__sub">
+          <h3>核心循环</h3>
+          <div class="prose"><p>玩家派出小队完成悬赏任务，结算时按任务难度发放“契约点”给参战角色。角色契约等级越高，解锁的战斗被动加成越多，但每一级所需点数呈阶梯递增。玩家为了推高主力角色等级会反复刷悬赏；同时因为点数获取与参战绑定，玩家会不断调整队伍配置，让替补角色也能分到点数，形成“刷任务-分点数-解锁加成-打更高难度任务”的循环。</p></div>
+        </div>
+        <div class="entry__sub">
+          <h3>完整规则</h3>
+          <div class="prose"><h4>玩家动作</h4>
+<ul>
+<li>接悬赏任务并派出3名角色出战。</li>
+<li>战斗结束后，3名角色平分结算获得的契约点（设计值）。</li>
+<li>在角色界面手动消耗契约点提升契约等级。</li>
+</ul>
+<h4>资源与限制</h4>
+<ul>
+<li>契约点是角色专属资源，不可交易不可转移。</li>
+<li>每名角色契约等级上限为10级，满级解锁全部被动加成。</li>
+<li>单次任务最多带入3名角色，点数平均分配。</li>
+</ul>
+<h4>胜负条件</h4>
+<ul>
+<li>单局战斗胜利条件为击败关卡Boss，失败条件为任意角色阵亡。</li>
+<li>长线目标为将至少5名角色培养至契约10级，解锁终局悬赏。</li>
+</ul>
+<h4>契约等级效果</h4>
+<p>每提升1级契约，角色获得1条随机属性加成；满级额外解锁专属技能。属性加成池在升到对应等级时随机抽取，重复抽取则数值叠加。</p></div>
+        </div>
+        <div class="entry__sub">
+          <h3>数值框架</h3>
+          <div class="prose"><p>以下均为设计值。</p>
+<table>
+<thead>
+<tr>
+<th>契约等级</th>
+<th>累计契约点</th>
+<th>本级所需点</th>
+<th>属性加成幅度</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>10</td>
+<td>10</td>
+<td>+2%</td>
+</tr>
+<tr>
+<td>2</td>
+<td>22</td>
+<td>12</td>
+<td>+3%</td>
+</tr>
+<tr>
+<td>3</td>
+<td>36</td>
+<td>14</td>
+<td>+4%</td>
+</tr>
+<tr>
+<td>4</td>
+<td>52</td>
+<td>16</td>
+<td>+5%</td>
+</tr>
+<tr>
+<td>5</td>
+<td>72</td>
+<td>20</td>
+<td>+6%</td>
+</tr>
+<tr>
+<td>6</td>
+<td>96</td>
+<td>24</td>
+<td>+7%</td>
+</tr>
+<tr>
+<td>7</td>
+<td>126</td>
+<td>30</td>
+<td>+8%</td>
+</tr>
+<tr>
+<td>8</td>
+<td>162</td>
+<td>36</td>
+<td>+9%</td>
+</tr>
+<tr>
+<td>9</td>
+<td>204</td>
+<td>42</td>
+<td>+10%</td>
+</tr>
+<tr>
+<td>10</td>
+<td>252</td>
+<td>48</td>
+<td>+12%并解锁专精</td>
+</tr>
+</tbody>
+</table>
+<h4>关键公式</h4>
+<ul>
+<li>任务契约点产出 = 基础点 × 难度系数（设计值：基础点20，难度系数1.0~3.0）</li>
+<li>单角色获得点数 = 总产出 ÷ 参战人数（向下取整）</li>
+</ul>
+<h4>调整方向</h4>
+<ul>
+<li>若玩家前期卡关，下调1~3级所需点数，加快早期反馈。</li>
+<li>若后期刷图过于枯燥，上调高难度任务难度系数，提高单局产出。</li>
+<li>若多角色培养动力不足，引入“替补位也可获得50%契约点”的机制。</li>
+</ul></div>
+        </div>
+        <div class="entry__sub">
+          <h3>怎么验证可复现</h3>
+          <div class="prose"><h4>纸面验证方法</h4>
+<p>用Excel搭建契约点产出与消耗表，模拟10局战斗的点数分配情况。</p>
+<h4>跑几局</h4>
+<ul>
+<li>设定3个角色，模拟跑5局普通难度和5局困难难度任务。</li>
+<li>记录每局每个角色获得的契约点和升级情况。</li>
+</ul>
+<h4>看什么指标算通过</h4>
+<ul>
+<li>5局内至少有1名角色达到契约3级，验证早期反馈是否足够。</li>
+<li>10局内没有角色达到契约8级以上，验证长线目标未被过快消耗。</li>
+<li>3名角色的契约等级差不超过3级，验证点数分配机制是否鼓励均衡培养。</li>
+</ul></div>
+        </div>
+      </section>
+      <section class="entry__sec">
+        <h2 class="entry__h2">03 · 来源</h2>
+        <ol class="source-list">
+          <li id="src-1"><a href="https://prts.wiki/w/%E6%B8%B8%E6%88%8F%E6%95%B0%E6%8D%AE%E5%9F%BA%E7%A1%80" target="_blank" rel="noopener">游戏数据基础 - PRTS - 玩家共同构筑的明日方舟中文Wiki</a><span class="src-host">prts.wiki</span></li>
+          <li id="src-2"><a href="https://ak.hypergryph.com/" target="_blank" rel="noopener">明日方舟 - Arknights</a><span class="src-host">ak.hypergryph.com</span></li>
+        </ol>
+      </section>
+      <div class="entry__foot">
+        <p class="t-small muted">数值日拆 · 自动生成于 2026-12-23 13:52（北京时间） · 模型 glm-4.7</p>
+        <p class="t-small muted">内容由自动管线基于上列公开来源生成；引自来源的数字请在原文中核对。</p>
+      </div>
+    </div>
+  </article>
+</main>
+
+<footer class="footer closing footer--dark ground-inverse" id="contact" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta close--type">
+      <div class="section-head">
+        <h2 id="close-h">今天的一期已经上线</h2>
+        <p>每天北京时间 08:10 自动更新。</p>
+      </div>
+      <a class="btn btn--primary btn--xl btn--wide" href="2026-12-23.html">读最新一期<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+    </div>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-4 stack-4">
+          <a class="nav__logo" href="../index.html">数值日拆</a>
+          <p class="footer__lede">每天一个游戏数值小点和一份可复现玩法。</p>
+        </div>
+        <div class="span-2 footer__col">
+          <h3>本页</h3>
+          <ul>
+            <li><a href="../index.html#issues">往期</a></li>
+            <li><a href="../index.html#how">方法</a></li>
+            <li><a href="../index.html#rule">纪律</a></li>
+          </ul>
+        </div>
+        <div class="span-2 footer__col">
+          <h3>栏目</h3>
+          <ul>
+            <li><a href="2026-12-23.html">最新一期</a></li>
+            <li><a href="../index.html#issues">全部往期</a></li>
+          </ul>
+        </div>
+        <div class="span-4 footer__col">
+          <h3>仓库</h3>
+          <ul>
+            <li><a href="https://github.com/xuehai3-cyber/numeric-daily">GitHub 源码</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer__legal">
+        <span>&copy; 2026 数值日拆</span>
+        <span>内容由自动管线生成，引用数字请以来源原文为准</span>
+      </div>
+    </div>
+  </div>
+</footer>
+<script type="module" src="../assets/system.js"></script>
+<script type="module" src="../assets/motion/motion.js"></script>
+<script type="module" src="../assets/layout/layout.js"></script>
+</body>
+</html>
