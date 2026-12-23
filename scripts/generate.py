@@ -10,7 +10,7 @@
     python scripts/generate.py                     # 生成今天（北京时间）的条目，已存在则跳过
     python scripts/generate.py --date 2026-12-20 --force
 
-云端：.github/workflows/daily.yml 每天北京时间 08:10 自动运行。
+云端：.github/workflows/daily.yml 每天自动运行（cron 一天三次，已生成则跳过）。
 环境变量：ZHIPU_API_KEY（云端 secret）；本机缺省回退读 ~/.claude/settings.json。
 """
 import argparse
@@ -460,7 +460,7 @@ def write_entry(game, ptype, sources):
 CITE_RE = re.compile(r"\[来源(\d+)\]")
 
 SITE_DESC = ("每天拆一个游戏数值小点，再设计一个可复现的原创玩法；"
-             "拆解里的数字都标了来源，北京时间 08:10 自动更新。")
+             "拆解里的数字都标了来源，每天更新一期。")
 
 ROOT_STYLE = """:root {
   --p-bg: #dedad3; --p-surface: #d3cec6; --p-ink: #0a0a0a; --p-muted: #55514c;
@@ -609,7 +609,7 @@ def footer_html(latest_date, inner=False):
     <div class="closing__cta close--type">
       <div class="section-head">
         <h2 id="close-h">今天的一期已经上线</h2>
-        <p>每天北京时间 08:10 自动更新。</p>
+        <p>每天更新一期（北京时间）。</p>
       </div>
       <a class="btn btn--primary btn--xl btn--wide" href="{latest_href}">读最新一期{ARROW_SVG}</a>
     </div>
@@ -674,7 +674,7 @@ def render_index_page(entries):
         </div>
       </div>
       <dl class="hero__facts">
-        <div><dt>更新时间</dt><dd>每天 08:10（北京时间）</dd></div>
+        <div><dt>更新节奏</dt><dd>每天更新（北京时间）</dd></div>
         <div><dt>已更新</dt><dd>{n} 期</dd></div>
         <div><dt>每期内容</dt><dd>拆解 · 玩法 · 来源</dd></div>
         <div><dt>发布方式</dt><dd>自动生成并上线</dd></div>
@@ -686,7 +686,7 @@ def render_index_page(entries):
     <div class="wrap">
       <div class="section-head">
         <h2 id="issues-h">往期目录</h2>
-        <p class="t-lead muted">共 {n} 期，每天北京时间 08:10 加一期。</p>
+        <p class="t-lead muted">共 {n} 期，每天加一期。</p>
       </div>
       <div class="grid">
 {cards}
