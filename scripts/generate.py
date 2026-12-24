@@ -22,7 +22,7 @@ import re
 import sys
 import time
 from pathlib import Path
-from urllib.parse import quote, urljoin, urlparse
+from urllib.parse import quote, unquote, urljoin, urlparse
 
 import markdown as md_lib
 import requests
@@ -61,6 +61,12 @@ WRITER_SYSTEM = """你是一位资深游戏数值策划，正在为一个叫「�
 ① 从公开资料拆解一款游戏的一个数值小点；
 ② 设计一个可复现的原创玩法——别人照着规则、数值框架和验证方法，就能做出可玩的原型。
 
+拆解部分的核心要求（专栏的卖点是「分析」，不是抄数字）：
+A. 先摆事实和数字；
+B. 能归纳的公式或规律一定要捋出来：来源里出现成组数字/表格（每级需求、每档价格、每次概率、每星消耗……）时，尝试归纳公式（等差/等比/分段线性/二次等），写出公式形式，并用来源里至少 2 个数据点代入验证；归纳不出就如实写「只能观察到规律，推不出公式」；
+C. 回答「策划为什么用这些数字」：这个数字管着什么、卡点在哪、想让玩家做什么（拉留存 / 卡付费 / 制造锚点 / 平滑前期……），分析要落到具体数字上；推测必须用「推测」标明；
+D. 最后一句结论。
+
 写作铁律（违反任何一条都算失败）：
 1. 拆解里只写来源原文里能找到依据的数字。凡具体数字（概率、价格、经验值、系数、公式、时间……）必须紧跟标注 [来源n]（n 是来源编号）。来源里没有的数字不许写。
 2. 确实需要假设数字才能讲清的推演，必须写明「推演」并说明这是假设、该怎么验证。
@@ -71,7 +77,7 @@ WRITER_SYSTEM = """你是一位资深游戏数值策划，正在为一个叫「�
 7. Markdown 排版：小标题统一用「###」（不要用 ## 或 #）；列表每项单独一行、以「- 」开头，列表前后各空一行。
 8. 玩法是原创新设计，不要照搬来源里提到的现有玩法。玩法里的数字属于「设计值」，不必来自来源，但要在数值框架里标明是设计值，并给出初始值和调整方向。
 9. 只输出一个 JSON 对象，不要输出 JSON 以外的任何文字，不要用代码块包起来。字段如下：
-{"title": "条目标题，≤24字，具体不夸张", "subtitle": "一句话副标题，说清这篇拆出了什么", "point_name": "今天数值小点的具体名字，如「角色升级经验曲线的分段设计」", "teardown_md": "拆解正文（Markdown），500~1200 字：先摆事实和数字（带 [来源n]），再分析这样设计的意图与得失，最后一句结论；可用小标题/表格/列表", "gameplay": {"name": "玩法名，≤12字", "one_liner": "一句话说清卖点", "core_loop": "核心循环（Markdown）150~300字：玩家反复做什么、为什么还想再做一次", "rules_md": "完整规则（Markdown）400~800字：照这份规则就能开玩，写清玩家动作、资源与限制、胜负条件", "numbers_md": "数值框架（Markdown）300~600字：关键数值与公式，用表格给出初始值/取值范围/调整方向，标明是设计值", "validation_md": "怎么验证可复现（Markdown）150~300字：用纸面/表格/网页最小原型验证哪些问题、跑几局、看什么指标算通过"}}"""
+{"title": "条目标题，≤24字，具体不夸张", "subtitle": "一句话副标题，说清这篇拆出了什么", "point_name": "今天数值小点的具体名字，如「角色升级经验曲线的分段设计」", "teardown_md": "拆解正文（Markdown），600~1400 字：① 摆事实和数字（带 [来源n]）；② 归纳公式或规律（写出公式并用来源中至少 2 个数据点验证）；③ 分析策划为什么用这些数字（推测要标注）；④ 一句结论。可用小标题/表格/列表", "gameplay": {"name": "玩法名，≤12字", "one_liner": "一句话说清卖点", "core_loop": "核心循环（Markdown）150~300字：玩家反复做什么、为什么还想再做一次", "rules_md": "完整规则（Markdown）400~800字：照这份规则就能开玩，写清玩家动作、资源与限制、胜负条件", "numbers_md": "数值框架（Markdown）300~600字：关键数值与公式，用表格给出初始值/取值范围/调整方向，标明是设计值", "validation_md": "怎么验证可复现（Markdown）150~300字：用纸面/表格/网页最小原型验证哪些问题、跑几局、看什么指标算通过"}}"""
 
 
 def log(msg):
@@ -290,10 +296,78 @@ def fetch_page(url):
     lines = [ln.strip() for ln in soup.get_text("\n").splitlines()]
     lines = [ln for ln in lines if len(ln) >= 6]
     text = re.sub(r"\n{2,}", "\n", "\n".join(lines))
+    api_text = wiki_api_text(url)
+    if api_text and len(api_text) > len(text):
+        text = api_text
     if len(text) < 300:
         log(f"  [抓取失败] {url[:80]}：正文太短（{len(text)} 字）")
         return None
     return {"title": title[:80], "text": text[:12000]}
+
+
+def so_search(query, limit=6):
+    """360 搜索（中文查询比 Bing 靠谱）；结果链接是 so.com/link 跳转页，需解析真实 URL。"""
+    try:
+        r = requests.get("https://www.so.com/s?q=" + quote(query), headers=UA, timeout=25)
+    except Exception as ex:
+        log(f"  [so] 失败：{type(ex).__name__}")
+        return []
+    if r.status_code != 200:
+        log(f"  [so] 失败：HTTP {r.status_code}")
+        return []
+    r.encoding = r.apparent_encoding or "utf-8"
+    soup = BeautifulSoup(r.text, "html.parser")
+    out, seen = [], set()
+    for a in soup.find_all("a", href=True):
+        h, t = a["href"], a.get_text(" ", strip=True)
+        if not h.startswith("https://www.so.com/link") or len(t) < 6 or h in seen:
+            continue
+        seen.add(h)
+        try:
+            rr = requests.get(h, headers=UA, timeout=15)
+            m = re.search(r'window\.location\.replace\("([^"]+)"\)', rr.text)
+            url = m.group(1) if m else ""
+        except Exception:
+            url = ""
+        if url.startswith("http"):
+            out.append({"title": t[:80], "url": url})
+        if len(out) >= limit:
+            break
+    return out
+
+
+def wiki_api_text(url):
+    """wiki.biligame.com 页面用 MediaWiki API 取渲染正文，比抓 HTML 更全。"""
+    p = urlparse(url)
+    if "wiki.biligame.com" not in p.netloc:
+        return None
+    parts = [x for x in p.path.split("/") if x]
+    if len(parts) < 2:
+        return None
+    slug, title = parts[0], unquote(parts[1])
+    try:
+        r = requests.get(f"{p.scheme}://{p.netloc}/{slug}/api.php",
+                         params={"action": "parse", "page": title, "prop": "text", "format": "json"},
+                         headers=UA, timeout=20)
+        html = (r.json().get("parse", {}).get("text", {}) or {}).get("*", "")
+    except Exception:
+        return None
+    if len(html) < 500:
+        return None
+    try:
+        soup = BeautifulSoup(html, "html.parser")
+    except Exception:
+        return None
+    for tag in soup(["script", "style", "noscript", "nav", "footer", "header", "svg", "iframe", "form"]):
+        tag.decompose()
+    for tbl in soup.find_all("table"):
+        pre = soup.new_tag("pre")
+        pre.string = "\n【表格】\n" + serialize_table(tbl) + "\n"
+        tbl.replace_with(pre)
+    lines = [ln.strip() for ln in soup.get_text("\n").splitlines()]
+    lines = [ln for ln in lines if len(ln) >= 6]
+    text = re.sub(r"\n{2,}", "\n", "\n".join(lines))
+    return text[:12000] if len(text) >= 300 else None
 
 
 SYN_KEYWORDS = {
@@ -312,11 +386,16 @@ SYN_KEYWORDS = {
     "掉落": ["掉落"],
     "签到": ["签到"],
     "排行": ["排行"],
+    "养成": ["升级", "进阶", "突破", "升星"],
+    "扫荡": ["扫荡", "体力"],
+    "竞技": ["竞技场"],
+    "远征": ["远征"],
+    "觉醒": ["觉醒"],
 }
 
 
 def topic_keywords(ptype):
-    kw = [t for t in re.split(r"[与和、（）()\s]+", ptype) if t]
+    kw = [t for t in re.split(r"[与和、（）()\s/]+", ptype) if t]
     for trig, words in SYN_KEYWORDS.items():
         if trig in ptype:
             kw.extend(words)
@@ -377,15 +456,31 @@ def discover_sources(game, ptype, date_str):
 - 输出 JSON 数组，每项格式：{{"title": "页面标题", "url": "https://…", "note": "这页能支撑什么数字或事实，一句话"}}"""
 
     candidates = []
+    # 1) 重点游戏的专属 wiki（queue.json 的 wiki 字段）：站内搜索
+    qcfg = json.loads(QUEUE.read_text(encoding="utf-8"))
+    wiki_base = (qcfg.get("wiki") or {}).get(game)
+    if wiki_base:
+        for kw in topic_keywords(ptype)[:3]:
+            hits = wiki_search_links(wiki_base, kw)
+            log(f"  [wiki搜] {kw} -> {len(hits)} 条")
+            candidates.extend(hits)
+
+    # 2) 360 搜索（中文查询比 Bing 靠谱）
+    kws = topic_keywords(ptype)
+    for q in (f"{game} {' '.join(kws[:2])}", f"{game} {ptype} 攻略", f"{game} {ptype} 数值 公式"):
+        candidates.extend(so_search(q, limit=5))
+
+    # 3) AI 提候选 URL
     try:
-        arr = ask_json(DISCOVER_SYSTEM, prompt, max_tokens=2000,
+        arr = ask_json(DISCOVER_SYSTEM, prompt, max_tokens=2600,
                        check=lambda o: isinstance(o, list))
         for it in arr:
             if isinstance(it, dict) and isinstance(it.get("url"), str) and it["url"].startswith("http"):
                 candidates.append({"title": str(it.get("title") or ""), "url": it["url"]})
     except SystemExit as ex:
-        log(f"  [ai] 来源候选失败，只用 Bing：{ex}")
+        log(f"  [ai] 来源候选失败，继续用搜索结果：{ex}")
 
+    # 4) Bing 兜底
     for q in (f"{game} {ptype} 数值", f"{game} {ptype} 攻略 数据", f"{game} {ptype} wiki"):
         candidates.extend(bing_search(q, limit=5))
 
@@ -418,7 +513,7 @@ def discover_sources(game, ptype, date_str):
             log(f"  [源{len(sources)}] {title[:36]} | {u[:90]}（{len(page['text'])}字）")
             time.sleep(0.3)
 
-    try_candidates(candidates, 14)
+    try_candidates(candidates, 20)
 
     if len(sources) < 2:
         log(f"  [补] 第一轮只抓到 {len(sources)} 个来源，换路再试")
@@ -429,7 +524,7 @@ def discover_sources(game, ptype, date_str):
                                 + "。请换一批不同的 URL；尤其请给出该游戏在 wiki.biligame.com 上的 Wiki 首页地址"
                                   "（形如 https://wiki.biligame.com/<代号>/ 的根页面，其它百科站根页面也行），"
                                   "不要猜具体子页面路径。同样只输出 JSON 数组。")
-            arr2 = ask_json(DISCOVER_SYSTEM, prompt2, max_tokens=2000,
+            arr2 = ask_json(DISCOVER_SYSTEM, prompt2, max_tokens=2600,
                             check=lambda o: isinstance(o, list))
             for it in arr2:
                 if isinstance(it, dict) and isinstance(it.get("url"), str) and it["url"].startswith("http"):
