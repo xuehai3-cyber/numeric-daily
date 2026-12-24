@@ -165,6 +165,18 @@ def pick_topic(d, exclude=None):
         except Exception:
             pass
     n0 = max(0, (d - START_DATE).days)
+
+    # 重点游戏优先：每天在 focus_games 之间交替，系统池用各自专属的 systems 清单
+    focus = q.get("focus_games") or []
+    systems = q.get("systems") or {}
+    if focus:
+        for step in range(0, 400):
+            g = focus[step % len(focus)]
+            pool = systems.get(g) or types
+            t = pool[(step // len(focus)) % len(pool)]
+            if (g, t) not in used:
+                return g, t
+
     total = len(games) * len(types)
     for n in range(n0, n0 + total + 1):
         idx = n % total
