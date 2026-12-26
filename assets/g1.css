@@ -229,3 +229,25 @@ footer a:hover{color:var(--accent)}
   .modal{padding:20px 12px}
   .modal-box{padding:20px 18px}
 }
+
+/* ---------- 条目页两栏 + 侧栏 ---------- */
+.entry-grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:44px;align-items:start}
+.entry-grid .entry-body{min-width:0}
+.entry-grid .prose p,.entry-grid .prose li,.entry-grid .prose blockquote{max-width:none}
+.entry-side{display:flex;flex-direction:column;gap:14px;position:sticky;top:16px}
+.side-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;display:block;text-decoration:none;color:var(--ink)}
+.side-h{font-family:var(--mono);font-size:12.5px;letter-spacing:.08em;color:var(--accent);margin:0 0 10px;font-weight:700}
+.side-nav a{display:block;padding:7px 0;font-size:14px;text-decoration:none;color:var(--ink);border-bottom:1px dashed var(--line)}
+.side-nav a:last-child{border-bottom:0;padding-bottom:0}
+.side-nav a:hover{color:var(--accent)}
+.side-others a{display:block;padding:7px 0;text-decoration:none;border-bottom:1px dashed var(--line)}
+.side-others a:last-child{border-bottom:0}
+.side-others .so-date{display:block;font-family:var(--mono);font-size:11.5px;color:var(--muted)}
+.side-others .so-title{display:block;font-size:13.5px;line-height:1.45}
+.side-others a:hover .so-title{color:var(--accent)}
+.side-card .bars{border-top:0;margin:0;padding-top:0}
+@media(max-width:980px){
+  .entry-grid{grid-template-columns:1fr}
+  .entry-side{position:static;order:2}
+  .entry-grid .prose p,.entry-grid .prose li,.entry-grid .prose blockquote{max-width:40em}
+}

@@ -33,10 +33,11 @@
     <p class="entry-sub">从测试FAQ看付费门槛，反推礼包定价锚点设计</p>
     <p class="chips"><span class="chip pink">今日玩法 · 锚点竞拍</span><span class="chip cyan">2 个来源</span><span class="chip line">自动生成</span></p>
   </header>
-  <article class="entry-body">
-    <section class="sec">
-      <h2 class="sec-h2"><b>01</b>今日拆解 · 首充礼包的定价锚点与破冰设计</h2>
-      <div class="prose">
+  <div class="entry-grid">
+    <article class="entry-body">
+      <section class="sec" id="sec-1">
+        <h2 class="sec-h2"><b>01</b>今日拆解 · 首充礼包的定价锚点与破冰设计</h2>
+        <div class="prose">
 <h3>拆解对象与信息来源说明</h3>
 <p>本次拆解针对《绝区零》的付费定价与首充礼包。但需如实记录：在所提供的公开来源中，并没有直接列出首充礼包的具体价格、内含道具或折扣数字 <sup class="cite"><a href="#src-1">1</a></sup> <sup class="cite"><a href="#src-2">2</a></sup>。</p>
 <p>来源1仅为BWIKI首页，提供了游戏版本（如3.4版本「长日终尽」<sup class="cite"><a href="#src-1">1</a></sup>）及卡池（如「燃夜为昼」独家频段 <sup class="cite"><a href="#src-1">1</a></sup>）等基础信息，未涉及付费定价数据。来源2为「喧响测试」充值返还FAQ页面，仅记录了页面标题及编辑时间（2024年5月3日 <sup class="cite"><a href="#src-2">2</a></sup>），FAQ的具体问答内容在抓取正文中缺失 <sup class="cite"><a href="#src-2">2</a></sup>。</p>
@@ -54,16 +55,16 @@
 <li>失：极低定价会压缩礼包利润空间，依赖后续长线运营回收成本。</li>
 </ul>
 <p>结论：在缺乏《绝区零》真实首充数字的前提下，礼包破冰设计的核心在于「支付习惯绑定的转化率」，而非单次利润。</p>
-      </div>
-    </section>
-    <section class="sec">
-      <h2 class="sec-h2"><b>02</b>今日可复现玩法 · 锚点竞拍</h2>
-      <p class="oneliner">用虚拟货币和心理锚点，让玩家自己算出最划算的破冰价</p>
-      <h3 class="sub-h">核心循环</h3>
-      <div class="prose"><h3>核心循环</h3>
+        </div>
+      </section>
+      <section class="sec" id="sec-2">
+        <h2 class="sec-h2"><b>02</b>今日可复现玩法 · 锚点竞拍</h2>
+        <p class="oneliner">用虚拟货币和心理锚点，让玩家自己算出最划算的破冰价</p>
+        <h3 class="sub-h">核心循环</h3>
+        <div class="prose"><h3>核心循环</h3>
 <p>玩家进入商店，面对一组「礼包」资源。玩家需要消耗手中的「试炼币」来购买这些礼包。购买后，礼包内的资源可以投入到下一轮的「投资引擎」中，产出更多「试炼币」。玩家反复在「查看礼包折算单价」和「投入资源复投」之间循环。因为每轮引擎产出的试炼币有上限，玩家必须精打细算，选择「每试炼币产出比」最高的礼包购买。看到资产滚动增长，玩家会持续想要再算一次、再买一次，追求更早解锁终极大礼包。</p></div>
-      <h3 class="sub-h">完整规则</h3>
-      <div class="prose"><h3>完整规则</h3>
+        <h3 class="sub-h">完整规则</h3>
+        <div class="prose"><h3>完整规则</h3>
 <ol>
 <li>玩家初始拥有 100 试炼币。</li>
 <li>商店有3个档位的破冰礼包：
@@ -75,8 +76,8 @@
 <li>回合结束时，若玩家试炼币达到 1000，则解锁「终极通行证」，游戏胜利。</li>
 <li>若连续3回合无法购买任何礼包，游戏失败。</li>
 </ol></div>
-      <h3 class="sub-h">数值框架</h3>
-      <div class="prose"><h3>数值框架</h3>
+        <h3 class="sub-h">数值框架</h3>
+        <div class="prose"><h3>数值框架</h3>
 <p>以下为设计值：</p>
 <table>
 <thead>
@@ -128,8 +129,8 @@
 <li>重氪净收益 = (50×15) + 100 - 500 = 350</li>
 </ul>
 <p>微氪礼包的ROI（投入产出比）最高，但绝对收益最低；重氪礼包绝对收益最高，但门槛高。</p></div>
-      <h3 class="sub-h">怎么验证可复现</h3>
-      <div class="prose"><h3>验证可复现</h3>
+        <h3 class="sub-h">怎么验证可复现</h3>
+        <div class="prose"><h3>验证可复现</h3>
 <ol>
 <li>用Excel或纸笔搭建上述商店与引擎表。</li>
 <li>跑5局测试：记录玩家每次购买的礼包档位、回合数、是否触发失败条件。</li>
@@ -139,19 +140,37 @@
    - 平均通关回合数是否在8-12回合之间？</li>
 <li>若微氪购买率低于80%，说明破冰净收益过低，需下调微氪价格或提高附带币。</li>
 </ol></div>
-    </section>
-    <section class="sec">
-      <h2 class="sec-h2"><b>03</b>来源</h2>
-      <ol class="sources">
+      </section>
+      <section class="sec" id="sec-3">
+        <h2 class="sec-h2"><b>03</b>来源</h2>
+        <ol class="sources">
         <li id="src-1"><a href="https://wiki.biligame.com/zzz" target="_blank" rel="noopener">绝区零WIKI_BWIKI_哔哩哔哩</a><span class="src-host">wiki.biligame.com</span></li>
         <li id="src-2"><a href="https://wiki.biligame.com/zzz/%E3%80%8C%E5%96%A7%E5%93%8D%E6%B5%8B%E8%AF%95%E3%80%8D%E5%85%85%E5%80%BC%E8%BF%94%E8%BF%98FAQ" target="_blank" rel="noopener">「喧响测试」充值返还FAQ - 绝区零WIKI_BWIKI_哔哩哔哩</a><span class="src-host">wiki.biligame.com</span></li>
-      </ol>
-    </section>
-    <div class="entry-foot">
-      <span>数值日拆 · 自动生成于 2026-12-23 19:21（北京时间） · 模型 glm-4.7</span>
-      <span>内容由自动管线基于上列公开来源生成；引自来源的数字请在原文中核对。</span>
-    </div>
-  </article>
+        </ol>
+      </section>
+      <div class="entry-foot">
+        <span>数值日拆 · 自动生成于 2026-12-23 19:21（北京时间） · 模型 glm-4.7</span>
+        <span>内容由自动管线基于上列公开来源生成；引自来源的数字请在原文中核对。</span>
+      </div>
+    </article>
+    <aside class="entry-side">
+      <section class="side-card">
+        <h2 class="side-h">本期数据</h2>
+        <div class="bars">
+<div class="bar-row"><span class="k">引用来源</span><span class="bar-track"><span class="bar-fill" style="width:40%"></span></span><span class="v">2</span></div>
+<div class="bar-row"><span class="k">引用角标</span><span class="bar-track"><span class="bar-fill" style="width:29%"></span></span><span class="v">6</span></div>
+<div class="bar-row"><span class="k">拆解字数</span><span class="bar-track"><span class="bar-fill" style="width:33%"></span></span><span class="v">608</span></div>
+<div class="bar-row"><span class="k">玩法字数</span><span class="bar-track"><span class="bar-fill" style="width:42%"></span></span><span class="v">951</span></div>
+        </div>
+      </section>
+      <nav class="side-card side-nav" aria-label="本页目录">
+        <h2 class="side-h">本页目录</h2>
+        <a href="#sec-1">01 今日拆解</a>
+        <a href="#sec-2">02 今日可复现玩法</a>
+        <a href="#sec-3">03 来源</a>
+      </nav>
+    </aside>
+  </div>
 </main>
 
 <footer>

@@ -33,10 +33,11 @@
     <p class="entry-sub">来源未披露王者荣耀抽卡概率，设计一套可复现的保底原型</p>
     <p class="chips"><span class="chip pink">今日玩法 · 星石祈愿</span><span class="chip cyan">2 个来源</span><span class="chip line">自动生成</span></p>
   </header>
-  <article class="entry-body">
-    <section class="sec">
-      <h2 class="sec-h2"><b>01</b>今日拆解 · 抽卡概率与保底的可复现原型设计</h2>
-      <div class="prose">
+  <div class="entry-grid">
+    <article class="entry-body">
+      <section class="sec" id="sec-1">
+        <h2 class="sec-h2"><b>01</b>今日拆解 · 抽卡概率与保底的可复现原型设计</h2>
+        <div class="prose">
 <h3>事实核查：来源中缺失的数据</h3>
 <p>本次针对《王者荣耀》「抽卡概率与保底」进行拆解时，核查了已抓取的两篇公开来源 <sup class="cite"><a href="#src-1">1</a></sup> <sup class="cite"><a href="#src-2">2</a></sup>。</p>
 <p>需要如实指出的是：在这两份来源中，均未提及任何关于抽卡、概率、保底机制的具体数字或规则。</p>
@@ -61,18 +62,18 @@
 <li>失：如果保底所需次数过高，中低付费玩家会觉得门槛过高；如果过低，则奖池道具的稀有度会被稀释，影响高稀有度皮肤的商业价值。</li>
 </ul>
 <p>结论：在来源未披露具体抽卡概率的情况下，直接设计一套规则清晰、数值可调的抽卡保底原型，是验证该机制可玩性与经济模型的最佳方式。</p>
-      </div>
-    </section>
-    <section class="sec">
-      <h2 class="sec-h2"><b>02</b>今日可复现玩法 · 星石祈愿</h2>
-      <p class="oneliner">通过控制软硬保底节奏，让玩家在资源规划中体验抽奖策略</p>
-      <h3 class="sub-h">核心循环</h3>
-      <div class="prose"><p>玩家消耗「祈愿券」进行抽奖，每次抽奖获得随机稀有度的星石，同时累积保底计数。</p>
+        </div>
+      </section>
+      <section class="sec" id="sec-2">
+        <h2 class="sec-h2"><b>02</b>今日可复现玩法 · 星石祈愿</h2>
+        <p class="oneliner">通过控制软硬保底节奏，让玩家在资源规划中体验抽奖策略</p>
+        <h3 class="sub-h">核心循环</h3>
+        <div class="prose"><p>玩家消耗「祈愿券」进行抽奖，每次抽奖获得随机稀有度的星石，同时累积保底计数。</p>
 <p>当保底计数达到软保底阈值时，目标星石的掉落概率开始逐步提升，给玩家「快出了」的预期。</p>
 <p>如果达到硬保底阈值，则必定获得目标星石。</p>
 <p>玩家获得目标星石后，保底计数清零，可以进入下一轮抽奖规划。这个循环让玩家在资源消耗与预期收益之间不断做决策，产生持续抽取的动力。</p></div>
-      <h3 class="sub-h">完整规则</h3>
-      <div class="prose"><h3>玩家动作</h3>
+        <h3 class="sub-h">完整规则</h3>
+        <div class="prose"><h3>玩家动作</h3>
 <ul>
 <li>进行单抽：消耗 1 张「祈愿券」，随机获得 1 颗星石。</li>
 <li>进行十连抽：消耗 10 张「祈愿券」，随机获得 10 颗星石，且十连抽必定至少包含 1 颗稀有及以上星石。</li>
@@ -88,8 +89,8 @@
 <li>本原型为单局资源规划模拟，无传统胜负。</li>
 <li>目标：在给定的 100 张祈愿券预算内，尽量多地获取传说星石，或验证获取 1 颗传说星石的实际消耗。</li>
 </ul></div>
-      <h3 class="sub-h">数值框架</h3>
-      <div class="prose"><p>以下数据均为设计值，可在原型测试中调整。</p>
+        <h3 class="sub-h">数值框架</h3>
+        <div class="prose"><p>以下数据均为设计值，可在原型测试中调整。</p>
 <table>
 <thead>
 <tr>
@@ -151,8 +152,8 @@
 <li>当抽卡次数等于 80 时，必定获得传说星石，概率强制为 100%。</li>
 <li>获得传说星石后，抽数计数器归零。</li>
 </ul></div>
-      <h3 class="sub-h">怎么验证可复现</h3>
-      <div class="prose"><h3>纸面/表格验证方法</h3>
+        <h3 class="sub-h">怎么验证可复现</h3>
+        <div class="prose"><h3>纸面/表格验证方法</h3>
 <ul>
 <li>用 Excel 建立抽奖模拟表，使用 RAND 函数生成随机数，根据上述概率公式判定每次抽奖结果。</li>
 <li>运行 1000 次模拟，每次模拟给予 100 张祈愿券，记录以下指标：</li>
@@ -164,19 +165,37 @@
 <li>资源消耗曲线：检查是否有过早耗尽资源的情况，调整基础概率。</li>
 <li>若以上指标不符合预期，优先调整软保底概率提升系数。</li>
 </ul></div>
-    </section>
-    <section class="sec">
-      <h2 class="sec-h2"><b>03</b>来源</h2>
-      <ol class="sources">
+      </section>
+      <section class="sec" id="sec-3">
+        <h2 class="sec-h2"><b>03</b>来源</h2>
+        <ol class="sources">
         <li id="src-1"><a href="https://apps.apple.com/cn/app/%E7%8E%8B%E8%80%85%E8%8D%A3%E8%80%80/id989673964" target="_blank" rel="noopener">‎王者荣耀 App - App Store</a><span class="src-host">apps.apple.com</span></li>
         <li id="src-2"><a href="https://baike.baidu.com/item/王者荣耀" target="_blank" rel="noopener">王者荣耀</a><span class="src-host">baike.baidu.com</span></li>
-      </ol>
-    </section>
-    <div class="entry-foot">
-      <span>数值日拆 · 自动生成于 2026-12-24 13:56（北京时间） · 模型 glm-4.7</span>
-      <span>内容由自动管线基于上列公开来源生成；引自来源的数字请在原文中核对。</span>
-    </div>
-  </article>
+        </ol>
+      </section>
+      <div class="entry-foot">
+        <span>数值日拆 · 自动生成于 2026-12-24 13:56（北京时间） · 模型 glm-4.7</span>
+        <span>内容由自动管线基于上列公开来源生成；引自来源的数字请在原文中核对。</span>
+      </div>
+    </article>
+    <aside class="entry-side">
+      <section class="side-card">
+        <h2 class="side-h">本期数据</h2>
+        <div class="bars">
+<div class="bar-row"><span class="k">引用来源</span><span class="bar-track"><span class="bar-fill" style="width:40%"></span></span><span class="v">2</span></div>
+<div class="bar-row"><span class="k">引用角标</span><span class="bar-track"><span class="bar-fill" style="width:19%"></span></span><span class="v">4</span></div>
+<div class="bar-row"><span class="k">拆解字数</span><span class="bar-track"><span class="bar-fill" style="width:40%"></span></span><span class="v">739</span></div>
+<div class="bar-row"><span class="k">玩法字数</span><span class="bar-track"><span class="bar-fill" style="width:47%"></span></span><span class="v">1,054</span></div>
+        </div>
+      </section>
+      <nav class="side-card side-nav" aria-label="本页目录">
+        <h2 class="side-h">本页目录</h2>
+        <a href="#sec-1">01 今日拆解</a>
+        <a href="#sec-2">02 今日可复现玩法</a>
+        <a href="#sec-3">03 来源</a>
+      </nav>
+    </aside>
+  </div>
 </main>
 
 <footer>

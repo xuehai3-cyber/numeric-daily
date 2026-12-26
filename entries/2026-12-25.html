@@ -33,10 +33,11 @@
     <p class="entry-sub">从三星被动到进阶3/5/8的潜能解锁，看懂养成阶梯怎么搭</p>
     <p class="chips"><span class="chip pink">今日玩法 · 星阶阶梯战棋</span><span class="chip cyan">5 个来源</span><span class="chip line">自动生成</span></p>
   </header>
-  <article class="entry-body">
-    <section class="sec">
-      <h2 class="sec-h2"><b>01</b>今日拆解 · 武将升星与进阶的分阶段卡点设计</h2>
-      <div class="prose">
+  <div class="entry-grid">
+    <article class="entry-body">
+      <section class="sec" id="sec-1">
+        <h2 class="sec-h2"><b>01</b>今日拆解 · 武将升星与进阶的分阶段卡点设计</h2>
+        <div class="prose">
 <h3>摆事实与数字</h3>
 <p>《三国志幻想大陆》的武将养成拆成了「升星」和「进阶」两条线，来源里给出了明确的结构事实：</p>
 <ul>
@@ -86,15 +87,15 @@
 </ul>
 <h3>结论</h3>
 <p>三星和五星是功能锚点、进阶3/5/8是策略锚点，两套数字管的是同一件事：让玩家在每个阶段都有明确的「下一个目标」，且目标之间留有积攒属性的缓冲带。</p>
-      </div>
-    </section>
-    <section class="sec">
-      <h2 class="sec-h2"><b>02</b>今日可复现玩法 · 星阶阶梯战棋</h2>
-      <p class="oneliner">升星解锁功能、进阶解锁选择，双层养成卡点的原型化验证</p>
-      <h3 class="sub-h">核心循环</h3>
-      <div class="prose"><p>玩家在一个3v3回合战棋里，用碎片给棋子升星、用令牌给棋子进阶。升星到1/3/5星分别解锁被动技能，进阶到3/5/8阶分别解锁可自选的潜能天赋。每局战斗后获得碎片和令牌，玩家决定是先给辅助升到3星解锁控怒，还是先给C位冲5星解锁爆发。打完一局→拿到资源→做升星还是进阶的选择→下一局阵容变强→挑战更难的关。这个循环让玩家反复体验「资源往哪投」的决策压力，正是分层卡点设计的核心乐趣。</p></div>
-      <h3 class="sub-h">完整规则</h3>
-      <div class="prose"><h3>玩家动作</h3>
+        </div>
+      </section>
+      <section class="sec" id="sec-2">
+        <h2 class="sec-h2"><b>02</b>今日可复现玩法 · 星阶阶梯战棋</h2>
+        <p class="oneliner">升星解锁功能、进阶解锁选择，双层养成卡点的原型化验证</p>
+        <h3 class="sub-h">核心循环</h3>
+        <div class="prose"><p>玩家在一个3v3回合战棋里，用碎片给棋子升星、用令牌给棋子进阶。升星到1/3/5星分别解锁被动技能，进阶到3/5/8阶分别解锁可自选的潜能天赋。每局战斗后获得碎片和令牌，玩家决定是先给辅助升到3星解锁控怒，还是先给C位冲5星解锁爆发。打完一局→拿到资源→做升星还是进阶的选择→下一局阵容变强→挑战更难的关。这个循环让玩家反复体验「资源往哪投」的决策压力，正是分层卡点设计的核心乐趣。</p></div>
+        <h3 class="sub-h">完整规则</h3>
+        <div class="prose"><h3>玩家动作</h3>
 <ul>
 <li><strong>部署阶段</strong>：从牌库选3个棋子上场，每个棋子有职业标签（攻击/防御/辅助/突击）。</li>
 <li><strong>战斗阶段</strong>：自动结算，棋子按速度顺序普攻或释放技能。</li>
@@ -126,8 +127,8 @@
 <li>每局战斗：消灭对方全部棋子获胜，否则失败。</li>
 <li>整局游戏：连续挑战10关，每关敌人阵容预设且递增。通关10关为胜利，中途任一关失败为结束。</li>
 </ul></div>
-      <h3 class="sub-h">数值框架</h3>
-      <div class="prose"><p>以下所有数值均为<strong>设计值</strong>，用于原型验证，非来源数据。</p>
+        <h3 class="sub-h">数值框架</h3>
+        <div class="prose"><p>以下所有数值均为<strong>设计值</strong>，用于原型验证，非来源数据。</p>
 <h3>碎片升星消耗表</h3>
 <table>
 <thead>
@@ -266,8 +267,8 @@
 <ul>
 <li>调整方向：碎片产出偏少，令牌产出偏多。推测玩家会优先把碎片集中给1个C位冲5星，令牌分给3个棋子各冲3阶。如果测试发现玩家全员3阶但无人5星，说明碎片产出需上调。</li>
 </ul></div>
-      <h3 class="sub-h">怎么验证可复现</h3>
-      <div class="prose"><h3>纸面/表格最小原型验证方案</h3>
+        <h3 class="sub-h">怎么验证可复现</h3>
+        <div class="prose"><h3>纸面/表格最小原型验证方案</h3>
 <p><strong>工具</strong>：Excel 或 Google Sheets，1张棋盘表 + 1张养成表 + 1张战斗结算表。</p>
 <p><strong>要验证的问题</strong>：</p>
 <ol>
@@ -287,22 +288,40 @@
 <li><strong>潜能获取节奏</strong>：第一次拿到潜能应在第3-4局（进阶3阶），如果第6局以后才拿到，说明令牌产出太低。</li>
 <li><strong>通关率</strong>：10关通关至少2/3次。如果3次都卡在第5-6关，说明5星质变被卡得太死，需下调4→5星碎片从16降到12。</li>
 </ul></div>
-    </section>
-    <section class="sec">
-      <h2 class="sec-h2"><b>03</b>来源</h2>
-      <ol class="sources">
+      </section>
+      <section class="sec" id="sec-3">
+        <h2 class="sec-h2"><b>03</b>来源</h2>
+        <ol class="sources">
         <li id="src-1"><a href="https://wiki.biligame.com/sgzhx/%E8%90%8C%E6%96%B0%E5%BF%85%E7%9C%8B" target="_blank" rel="noopener">萌新必看 - 三国志幻想大陆WIKI_BWIKI_哔哩哔哩</a><span class="src-host">wiki.biligame.com</span></li>
         <li id="src-2"><a href="https://wiki.biligame.com/sgzhx/%E4%B8%80%E5%88%86%E9%92%9F%E5%85%A5%E9%97%A8%E4%B8%89%E5%9B%BD%E5%BF%97%E5%B9%BB%E6%83%B3%E5%A4%A7%E9%99%86" target="_blank" rel="noopener">一分钟入门三国志幻想大陆 - 三国志幻想大陆WIKI_BWIKI_哔哩哔哩</a><span class="src-host">wiki.biligame.com</span></li>
         <li id="src-3"><a href="https://www.87g.com/zixun/123704.html" target="_blank" rel="noopener">三国志幻想大陆武将进阶攻略 武将培养优先度 - 87G手游网</a><span class="src-host">www.87g.com</span></li>
         <li id="src-4"><a href="https://jingyan.baidu.com/article/acf728fd0c59dab9e410a33a.html" target="_blank" rel="noopener">三国志幻想大陆怎么提升武将等级-百度经验</a><span class="src-host">jingyan.baidu.com</span></li>
         <li id="src-5"><a href="https://game.zol.com.cn/1151/11518418.html" target="_blank" rel="noopener">三国志幻想大陆：武将获取培养攻略_游戏单机游戏-中关村在线</a><span class="src-host">game.zol.com.cn</span></li>
-      </ol>
-    </section>
-    <div class="entry-foot">
-      <span>数值日拆 · 自动生成于 2026-12-24 20:43（北京时间） · 模型 glm-4.7</span>
-      <span>内容由自动管线基于上列公开来源生成；引自来源的数字请在原文中核对。</span>
-    </div>
-  </article>
+        </ol>
+      </section>
+      <div class="entry-foot">
+        <span>数值日拆 · 自动生成于 2026-12-24 20:43（北京时间） · 模型 glm-4.7</span>
+        <span>内容由自动管线基于上列公开来源生成；引自来源的数字请在原文中核对。</span>
+      </div>
+    </article>
+    <aside class="entry-side">
+      <section class="side-card">
+        <h2 class="side-h">本期数据</h2>
+        <div class="bars">
+<div class="bar-row"><span class="k">引用来源</span><span class="bar-track"><span class="bar-fill" style="width:100%"></span></span><span class="v">5</span></div>
+<div class="bar-row"><span class="k">引用角标</span><span class="bar-track"><span class="bar-fill" style="width:100%"></span></span><span class="v">21</span></div>
+<div class="bar-row"><span class="k">拆解字数</span><span class="bar-track"><span class="bar-fill" style="width:100%"></span></span><span class="v">1,825</span></div>
+<div class="bar-row"><span class="k">玩法字数</span><span class="bar-track"><span class="bar-fill" style="width:100%"></span></span><span class="v">2,260</span></div>
+        </div>
+      </section>
+      <nav class="side-card side-nav" aria-label="本页目录">
+        <h2 class="side-h">本页目录</h2>
+        <a href="#sec-1">01 今日拆解</a>
+        <a href="#sec-2">02 今日可复现玩法</a>
+        <a href="#sec-3">03 来源</a>
+      </nav>
+    </aside>
+  </div>
 </main>
 
 <footer>

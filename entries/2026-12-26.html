@@ -33,10 +33,11 @@
     <p class="entry-sub">从小冰冰传奇的体力机制拆解出关卡消耗分段公式，并设计一套活动囤积体力玩法</p>
     <p class="chips"><span class="chip pink">今日玩法 · 体力囤积赛</span><span class="chip cyan">5 个来源</span><span class="chip line">自动生成</span></p>
   </header>
-  <article class="entry-body">
-    <section class="sec">
-      <h2 class="sec-h2"><b>01</b>今日拆解 · 体力自然恢复与关卡消耗的阶梯设计</h2>
-      <div class="prose">
+  <div class="entry-grid">
+    <article class="entry-body">
+      <section class="sec" id="sec-1">
+        <h2 class="sec-h2"><b>01</b>今日拆解 · 体力自然恢复与关卡消耗的阶梯设计</h2>
+        <div class="prose">
 <h3>事实与数字</h3>
 <p>《小冰冰传奇》中，体力主要通过自然恢复、定时领取和钻石购买三种途径获得。自然恢复的速度是6分钟/1点体力 <sup class="cite"><a href="#src-3">3</a></sup>；每天有3个时间段可领取60点体力，分别是12点-14点、18点-20点和21点-23点 <sup class="cite"><a href="#src-3">3</a></sup>。玩家还可以用钻石购买体力，普通玩家每日可购买1次，VIP玩家每日购买次数等于VIP等级+1次 <sup class="cite"><a href="#src-3">3</a></sup>。不过，体力存在上限，有经验表明购买上限大约在六七百点左右 <sup class="cite"><a href="#src-1">1</a></sup>。</p>
 <p>在关卡消耗方面，普通副本的体力消耗随章节递增：1-7章消耗6点，8-9章消耗8点，10-12章消耗10点，13-16章消耗12点 <sup class="cite"><a href="#src-3">3</a></sup>。此外，战斗失败会少扣体力，普通副本失败扣1点（返还5点），精英副本失败扣2点（返还10点） <sup class="cite"><a href="#src-3">3</a></sup>。</p>
@@ -62,15 +63,15 @@
 <p>关于体力上限大约六七百点 <sup class="cite"><a href="#src-1">1</a></sup>，推测是为了防止玩家无限囤积体力后一次性爆破活动收益，同时给重氪玩家留出足够的缓冲空间。</p>
 <h3>结论</h3>
 <p>《小冰冰传奇》通过6分钟1点的自然恢复和6到12点的分段关卡消耗，精确控制了不同阶段玩家的每日进度节奏，体力上限和翻倍活动窗口则构成了诱导集中消费的核心杠杆。</p>
-      </div>
-    </section>
-    <section class="sec">
-      <h2 class="sec-h2"><b>02</b>今日可复现玩法 · 体力囤积赛</h2>
-      <p class="oneliner">在活动窗口期前囤体力、窗口期爆发消费的资源博弈</p>
-      <h3 class="sub-h">核心循环</h3>
-      <div class="prose"><p>玩家每天获得固定体力和少量钻石，面临两个选择：立刻刷图获取稳定收益，还是囤积体力等翻倍活动。翻倍活动每5天开启一次，持续2天，期间刷图收益翻倍但体力消耗也提升50%。玩家反复在囤与刷之间做决策，活动期爆发消费带来的高潮收益让玩家期待下一个窗口，非活动期的精打细算则让每次囤积都有策略满足感。</p></div>
-      <h3 class="sub-h">完整规则</h3>
-      <div class="prose"><h3>玩家动作</h3>
+        </div>
+      </section>
+      <section class="sec" id="sec-2">
+        <h2 class="sec-h2"><b>02</b>今日可复现玩法 · 体力囤积赛</h2>
+        <p class="oneliner">在活动窗口期前囤体力、窗口期爆发消费的资源博弈</p>
+        <h3 class="sub-h">核心循环</h3>
+        <div class="prose"><p>玩家每天获得固定体力和少量钻石，面临两个选择：立刻刷图获取稳定收益，还是囤积体力等翻倍活动。翻倍活动每5天开启一次，持续2天，期间刷图收益翻倍但体力消耗也提升50%。玩家反复在囤与刷之间做决策，活动期爆发消费带来的高潮收益让玩家期待下一个窗口，非活动期的精打细算则让每次囤积都有策略满足感。</p></div>
+        <h3 class="sub-h">完整规则</h3>
+        <div class="prose"><h3>玩家动作</h3>
 <ul>
 <li>每日登录获得100点体力（设计值）和50钻石（设计值）</li>
 <li>选择关卡刷图：消耗体力，获得金币和材料</li>
@@ -97,8 +98,8 @@
 <li>翻倍活动开启前1天，系统提示玩家但不确定具体刷新时刻</li>
 <li>翻倍活动期间，钻石购买体力的价格不变但次数上限提升到5次（设计值）</li>
 </ul></div>
-      <h3 class="sub-h">数值框架</h3>
-      <div class="prose"><h3>关键数值初始值</h3>
+        <h3 class="sub-h">数值框架</h3>
+        <div class="prose"><h3>关键数值初始值</h3>
 <table>
 <thead>
 <tr>
@@ -172,8 +173,8 @@
 <li>囤积收益阈值：当 E_event × 囤积体力 &gt; E_normal × 每日体力 × 活动天数时，囤积优于日常刷图</li>
 <li>推演：假设每日100体力，活动2天。日常刷7天得700份产出。若囤积5天到上限300，活动期300×1.33=399份产出，加上活动期2天自然恢复200体力×1.33=266，总计665份，低于日常刷图。这说明初始值下囤积收益不足以碾压日常，需调整翻倍倍率或上限来验证策略多样性。</li>
 </ul></div>
-      <h3 class="sub-h">怎么验证可复现</h3>
-      <div class="prose"><h3>最小原型验证</h3>
+        <h3 class="sub-h">怎么验证可复现</h3>
+        <div class="prose"><h3>最小原型验证</h3>
 <p>用Excel或Google Sheets搭建一个7天的体力模拟器，每天一行，记录体力获取、消耗、剩余和金币产出。</p>
 <h3>跑局方式</h3>
 <ul>
@@ -192,22 +193,40 @@
 <li>翻倍消耗×1.5是否会劝退低体力玩家参与活动？</li>
 <li>钻石购买次数3次是否足够支撑活动期爆发？</li>
 </ul></div>
-    </section>
-    <section class="sec">
-      <h2 class="sec-h2"><b>03</b>来源</h2>
-      <ol class="sources">
+      </section>
+      <section class="sec" id="sec-3">
+        <h2 class="sec-h2"><b>03</b>来源</h2>
+        <ol class="sources">
         <li id="src-1"><a href="https://game.zol.com.cn/1159/11591794.html" target="_blank" rel="noopener">小冰冰传奇：卡体力技巧_游戏单机游戏-中关村在线</a><span class="src-host">game.zol.com.cn</span></li>
         <li id="src-2"><a href="https://m.zol.com.cn/article/11591794.html" target="_blank" rel="noopener">小冰冰传奇：卡体力技巧-中关村在线</a><span class="src-host">m.zol.com.cn</span></li>
         <li id="src-3"><a href="https://www.gamersky.com/handbooksy/201907/1207078.shtml" target="_blank" rel="noopener">小冰冰传奇副本攻略 副本常见问题解答 _ 游民星空手游频道</a><span class="src-host">www.gamersky.com</span></li>
         <li id="src-4"><a href="https://www.douyin.com/shipin/7308828968231241768" target="_blank" rel="noopener">小冰冰传奇 巅峰 公式 -抖音</a><span class="src-host">www.douyin.com</span></li>
         <li id="src-5"><a href="https://zh.moegirl.org.cn/小冰冰传奇" target="_blank" rel="noopener">小冰冰传奇 - 萌娘百科 万物皆可萌的百科全书</a><span class="src-host">zh.moegirl.org.cn</span></li>
-      </ol>
-    </section>
-    <div class="entry-foot">
-      <span>数值日拆 · 自动生成于 2026-12-26 13:44（北京时间） · 模型 glm-4.7</span>
-      <span>内容由自动管线基于上列公开来源生成；引自来源的数字请在原文中核对。</span>
-    </div>
-  </article>
+        </ol>
+      </section>
+      <div class="entry-foot">
+        <span>数值日拆 · 自动生成于 2026-12-26 13:44（北京时间） · 模型 glm-4.7</span>
+        <span>内容由自动管线基于上列公开来源生成；引自来源的数字请在原文中核对。</span>
+      </div>
+    </article>
+    <aside class="entry-side">
+      <section class="side-card">
+        <h2 class="side-h">本期数据</h2>
+        <div class="bars">
+<div class="bar-row"><span class="k">引用来源</span><span class="bar-track"><span class="bar-fill" style="width:100%"></span></span><span class="v">5</span></div>
+<div class="bar-row"><span class="k">引用角标</span><span class="bar-track"><span class="bar-fill" style="width:86%"></span></span><span class="v">18</span></div>
+<div class="bar-row"><span class="k">拆解字数</span><span class="bar-track"><span class="bar-fill" style="width:76%"></span></span><span class="v">1,387</span></div>
+<div class="bar-row"><span class="k">玩法字数</span><span class="bar-track"><span class="bar-fill" style="width:63%"></span></span><span class="v">1,421</span></div>
+        </div>
+      </section>
+      <nav class="side-card side-nav" aria-label="本页目录">
+        <h2 class="side-h">本页目录</h2>
+        <a href="#sec-1">01 今日拆解</a>
+        <a href="#sec-2">02 今日可复现玩法</a>
+        <a href="#sec-3">03 来源</a>
+      </nav>
+    </aside>
+  </div>
 </main>
 
 <footer>

@@ -33,10 +33,11 @@
     <p class="entry-sub">拆解冒险等阶阅历需求在20、40、50级的阶梯式断点设计</p>
     <p class="chips"><span class="chip pink">今日玩法 · 熔炉阶梯</span><span class="chip cyan">2 个来源</span><span class="chip line">自动生成</span></p>
   </header>
-  <article class="entry-body">
-    <section class="sec">
-      <h2 class="sec-h2"><b>01</b>今日拆解 · 冒险等阶升级阅历的分段阶梯曲线</h2>
-      <div class="prose">
+  <div class="entry-grid">
+    <article class="entry-body">
+      <section class="sec" id="sec-1">
+        <h2 class="sec-h2"><b>01</b>今日拆解 · 冒险等阶升级阅历的分段阶梯曲线</h2>
+        <div class="prose">
 <h3>摆事实与数字</h3>
 <p>《原神》的账号等级称为「冒险等阶」，升级需要消耗「冒险阅历」<sup class="cite"><a href="#src-1">1</a></sup>。根据 BWIKI 整理的「冒险等阶阅历需求表」，升到满级（60级）累计需要 1880200 点阅历<sup class="cite"><a href="#src-1">1</a></sup>。</p>
 <p>来源1给出了每日固定获取阅历的推演公式：升级所需阅历÷（每日委托阅历 + 每日消耗树脂获得的阅历）<sup class="cite"><a href="#src-1">1</a></sup>。其中每日委托及额外奖励固定产出 1500 阅历，每日自然恢复 180 树脂，按 1:5 比例转化为 900 阅历，即日固定产出为 2400 阅历<sup class="cite"><a href="#src-1">1</a></sup>。</p>
@@ -56,15 +57,15 @@
 <p>而在 50级之后，虽然差值固定在 2400，但由于玩家已耗尽一次性探索阅历来源，此时恰好等于每日固定产出。这意味着玩家进入了纯长线养成的收菜期。</p>
 <h3>结论</h3>
 <p>《原神》的冒险阅历曲线通过在特定突破等级设置「需求差值断崖」，精准控制了玩家的停留节奏，将免费探索资源的消耗与付费/长线养成阶段进行了硬隔离。</p>
-      </div>
-    </section>
-    <section class="sec">
-      <h2 class="sec-h2"><b>02</b>今日可复现玩法 · 熔炉阶梯</h2>
-      <p class="oneliner">用阶梯式断点控制生产节奏的资源管理肉鸽</p>
-      <h3 class="sub-h">核心循环</h3>
-      <div class="prose"><p>玩家在一条由多个「节点」组成的熔炉生产线上分配工人数，收集基础矿石并合成高级合金。每一级的合金需求量会在特定节点（第3、6、9级）出现陡增断点，玩家必须在前几级囤积足够的资源或升级熔炉效率才能突破瓶颈。突破断点后，玩家能解锁高倍率的新合成配方，获得更高积分。玩家因此会在「平稳挂机获取」与「卡关焦虑下重新调配工人」之间反复循环，追求在有限回合数内打出最高分。</p></div>
-      <h3 class="sub-h">完整规则</h3>
-      <div class="prose"><h3>游戏准备</h3>
+        </div>
+      </section>
+      <section class="sec" id="sec-2">
+        <h2 class="sec-h2"><b>02</b>今日可复现玩法 · 熔炉阶梯</h2>
+        <p class="oneliner">用阶梯式断点控制生产节奏的资源管理肉鸽</p>
+        <h3 class="sub-h">核心循环</h3>
+        <div class="prose"><p>玩家在一条由多个「节点」组成的熔炉生产线上分配工人数，收集基础矿石并合成高级合金。每一级的合金需求量会在特定节点（第3、6、9级）出现陡增断点，玩家必须在前几级囤积足够的资源或升级熔炉效率才能突破瓶颈。突破断点后，玩家能解锁高倍率的新合成配方，获得更高积分。玩家因此会在「平稳挂机获取」与「卡关焦虑下重新调配工人」之间反复循环，追求在有限回合数内打出最高分。</p></div>
+        <h3 class="sub-h">完整规则</h3>
+        <div class="prose"><h3>游戏准备</h3>
 <p>需要一张纸画出10行（代表1-10级熔炉），准备若干硬币或豆子代表矿石与合金，以及一个10面骰子（或普通骰子代替）。</p>
 <h3>玩家动作</h3>
 <ol>
@@ -80,8 +81,8 @@
 </ul>
 <h3>胜负条件</h3>
 <p>游戏共进行15个回合。15回合结束时，根据熔炉等级和剩余合金计算总分。若能在第10回合前升至10级熔炉，则触发「完美熔炼」额外加分。总分越高越好。</p></div>
-      <h3 class="sub-h">数值框架</h3>
-      <div class="prose"><p>以下数值均为<strong>设计值</strong>，旨在复现「阶梯式断点」的体验。</p>
+        <h3 class="sub-h">数值框架</h3>
+        <div class="prose"><p>以下数值均为<strong>设计值</strong>，旨在复现「阶梯式断点」的体验。</p>
 <table>
 <thead>
 <tr>
@@ -155,8 +156,8 @@
 <li>库存上限：<code>10 + 熔炉等级*2</code>（设计值，缓解前期断点卡死问题）</li>
 </ul>
 <p><strong>调整方向</strong>：如果测试中发现玩家在第3级卡死超过3回合，可下调断点差值（如8降至7），或提高冶炼加成系数。</p></div>
-      <h3 class="sub-h">怎么验证可复现</h3>
-      <div class="prose"><h3>验证方法</h3>
+        <h3 class="sub-h">怎么验证可复现</h3>
+        <div class="prose"><h3>验证方法</h3>
 <p>使用 Excel 或纸笔构建原型，进行至少3局单人模拟测试。</p>
 <h3>验证指标</h3>
 <ol>
@@ -164,19 +165,37 @@
 <li><strong>资源溢出率</strong>：记录转化为废渣的次数。通过标准：每局不超过2次，否则说明仓库初始值（10）过小。</li>
 <li><strong>节奏感</strong>：15回合内是否能恰好达到9-10级。如果第10回合就已满级，说明整体数值偏低，需上调平滑期的合金需求。</li>
 </ol></div>
-    </section>
-    <section class="sec">
-      <h2 class="sec-h2"><b>03</b>来源</h2>
-      <ol class="sources">
+      </section>
+      <section class="sec" id="sec-3">
+        <h2 class="sec-h2"><b>03</b>来源</h2>
+        <ol class="sources">
         <li id="src-1"><a href="https://wiki.biligame.com/ys/%E5%86%92%E9%99%A9%E7%AD%89%E9%98%B6" target="_blank" rel="noopener">冒险等阶 - 原神WIKI_BWIKI_哔哩哔哩</a><span class="src-host">wiki.biligame.com</span></li>
         <li id="src-2"><a href="https://www.taptap.cn/app/168332" target="_blank" rel="noopener">原神 - TapTap</a><span class="src-host">www.taptap.cn</span></li>
-      </ol>
-    </section>
-    <div class="entry-foot">
-      <span>数值日拆 · 自动生成于 2026-12-20 22:08（北京时间） · 模型 glm-4.7</span>
-      <span>内容由自动管线基于上列公开来源生成；引自来源的数字请在原文中核对。</span>
-    </div>
-  </article>
+        </ol>
+      </section>
+      <div class="entry-foot">
+        <span>数值日拆 · 自动生成于 2026-12-20 22:08（北京时间） · 模型 glm-4.7</span>
+        <span>内容由自动管线基于上列公开来源生成；引自来源的数字请在原文中核对。</span>
+      </div>
+    </article>
+    <aside class="entry-side">
+      <section class="side-card">
+        <h2 class="side-h">本期数据</h2>
+        <div class="bars">
+<div class="bar-row"><span class="k">引用来源</span><span class="bar-track"><span class="bar-fill" style="width:40%"></span></span><span class="v">2</span></div>
+<div class="bar-row"><span class="k">引用角标</span><span class="bar-track"><span class="bar-fill" style="width:57%"></span></span><span class="v">12</span></div>
+<div class="bar-row"><span class="k">拆解字数</span><span class="bar-track"><span class="bar-fill" style="width:43%"></span></span><span class="v">780</span></div>
+<div class="bar-row"><span class="k">玩法字数</span><span class="bar-track"><span class="bar-fill" style="width:57%"></span></span><span class="v">1,290</span></div>
+        </div>
+      </section>
+      <nav class="side-card side-nav" aria-label="本页目录">
+        <h2 class="side-h">本页目录</h2>
+        <a href="#sec-1">01 今日拆解</a>
+        <a href="#sec-2">02 今日可复现玩法</a>
+        <a href="#sec-3">03 来源</a>
+      </nav>
+    </aside>
+  </div>
 </main>
 
 <footer>

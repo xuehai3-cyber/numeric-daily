@@ -33,10 +33,11 @@
     <p class="entry-sub">拆解信赖值从8到200%的分段递增规则与数值意图</p>
     <p class="chips"><span class="chip pink">今日玩法 · 契约阶梯</span><span class="chip cyan">2 个来源</span><span class="chip line">自动生成</span></p>
   </header>
-  <article class="entry-body">
-    <section class="sec">
-      <h2 class="sec-h2"><b>01</b>今日拆解 · 干员信赖点数提升的分段递增设计</h2>
-      <div class="prose">
+  <div class="entry-grid">
+    <article class="entry-body">
+      <section class="sec" id="sec-1">
+        <h2 class="sec-h2"><b>01</b>今日拆解 · 干员信赖点数提升的分段递增设计</h2>
+        <div class="prose">
 <h3>拆解对象</h3>
 <p>《明日方舟》中干员有“信赖值”设定。它外显为百分比，影响该干员的信赖加成属性及附属资料解锁，干员信赖值达到100%后，属性加成达到上限 <sup class="cite"><a href="#src-1">1</a></sup>。内部决定这个百分比的，是“信赖点数” <sup class="cite"><a href="#src-1">1</a></sup>。</p>
 <h3>数字事实</h3>
@@ -102,15 +103,15 @@
 </ul>
 <h3>结论</h3>
 <p>分段递增加双重上限，既控制了属性加成的发放节奏，又用200%的长线目标留住了玩家在基建和关卡里的反复投入。</p>
-      </div>
-    </section>
-    <section class="sec">
-      <h2 class="sec-h2"><b>02</b>今日可复现玩法 · 契约阶梯</h2>
-      <p class="oneliner">用分段递增的契约点把短期高频反馈和长期目标绑在一起</p>
-      <h3 class="sub-h">核心循环</h3>
-      <div class="prose"><p>玩家派出小队完成悬赏任务，结算时按任务难度发放“契约点”给参战角色。角色契约等级越高，解锁的战斗被动加成越多，但每一级所需点数呈阶梯递增。玩家为了推高主力角色等级会反复刷悬赏；同时因为点数获取与参战绑定，玩家会不断调整队伍配置，让替补角色也能分到点数，形成“刷任务-分点数-解锁加成-打更高难度任务”的循环。</p></div>
-      <h3 class="sub-h">完整规则</h3>
-      <div class="prose"><h3>玩家动作</h3>
+        </div>
+      </section>
+      <section class="sec" id="sec-2">
+        <h2 class="sec-h2"><b>02</b>今日可复现玩法 · 契约阶梯</h2>
+        <p class="oneliner">用分段递增的契约点把短期高频反馈和长期目标绑在一起</p>
+        <h3 class="sub-h">核心循环</h3>
+        <div class="prose"><p>玩家派出小队完成悬赏任务，结算时按任务难度发放“契约点”给参战角色。角色契约等级越高，解锁的战斗被动加成越多，但每一级所需点数呈阶梯递增。玩家为了推高主力角色等级会反复刷悬赏；同时因为点数获取与参战绑定，玩家会不断调整队伍配置，让替补角色也能分到点数，形成“刷任务-分点数-解锁加成-打更高难度任务”的循环。</p></div>
+        <h3 class="sub-h">完整规则</h3>
+        <div class="prose"><h3>玩家动作</h3>
 <ul>
 <li>接悬赏任务并派出3名角色出战。</li>
 <li>战斗结束后，3名角色平分结算获得的契约点（设计值）。</li>
@@ -129,8 +130,8 @@
 </ul>
 <h3>契约等级效果</h3>
 <p>每提升1级契约，角色获得1条随机属性加成；满级额外解锁专属技能。属性加成池在升到对应等级时随机抽取，重复抽取则数值叠加。</p></div>
-      <h3 class="sub-h">数值框架</h3>
-      <div class="prose"><p>以下均为设计值。</p>
+        <h3 class="sub-h">数值框架</h3>
+        <div class="prose"><p>以下均为设计值。</p>
 <table>
 <thead>
 <tr>
@@ -214,8 +215,8 @@
 <li>若后期刷图过于枯燥，上调高难度任务难度系数，提高单局产出。</li>
 <li>若多角色培养动力不足，引入“替补位也可获得50%契约点”的机制。</li>
 </ul></div>
-      <h3 class="sub-h">怎么验证可复现</h3>
-      <div class="prose"><h3>纸面验证方法</h3>
+        <h3 class="sub-h">怎么验证可复现</h3>
+        <div class="prose"><h3>纸面验证方法</h3>
 <p>用Excel搭建契约点产出与消耗表，模拟10局战斗的点数分配情况。</p>
 <h3>跑几局</h3>
 <ul>
@@ -228,19 +229,37 @@
 <li>10局内没有角色达到契约8级以上，验证长线目标未被过快消耗。</li>
 <li>3名角色的契约等级差不超过3级，验证点数分配机制是否鼓励均衡培养。</li>
 </ul></div>
-    </section>
-    <section class="sec">
-      <h2 class="sec-h2"><b>03</b>来源</h2>
-      <ol class="sources">
+      </section>
+      <section class="sec" id="sec-3">
+        <h2 class="sec-h2"><b>03</b>来源</h2>
+        <ol class="sources">
         <li id="src-1"><a href="https://prts.wiki/w/%E6%B8%B8%E6%88%8F%E6%95%B0%E6%8D%AE%E5%9F%BA%E7%A1%80" target="_blank" rel="noopener">游戏数据基础 - PRTS - 玩家共同构筑的明日方舟中文Wiki</a><span class="src-host">prts.wiki</span></li>
         <li id="src-2"><a href="https://ak.hypergryph.com/" target="_blank" rel="noopener">明日方舟 - Arknights</a><span class="src-host">ak.hypergryph.com</span></li>
-      </ol>
-    </section>
-    <div class="entry-foot">
-      <span>数值日拆 · 自动生成于 2026-12-23 13:52（北京时间） · 模型 glm-4.7</span>
-      <span>内容由自动管线基于上列公开来源生成；引自来源的数字请在原文中核对。</span>
-    </div>
-  </article>
+        </ol>
+      </section>
+      <div class="entry-foot">
+        <span>数值日拆 · 自动生成于 2026-12-23 13:52（北京时间） · 模型 glm-4.7</span>
+        <span>内容由自动管线基于上列公开来源生成；引自来源的数字请在原文中核对。</span>
+      </div>
+    </article>
+    <aside class="entry-side">
+      <section class="side-card">
+        <h2 class="side-h">本期数据</h2>
+        <div class="bars">
+<div class="bar-row"><span class="k">引用来源</span><span class="bar-track"><span class="bar-fill" style="width:40%"></span></span><span class="v">2</span></div>
+<div class="bar-row"><span class="k">引用角标</span><span class="bar-track"><span class="bar-fill" style="width:24%"></span></span><span class="v">5</span></div>
+<div class="bar-row"><span class="k">拆解字数</span><span class="bar-track"><span class="bar-fill" style="width:41%"></span></span><span class="v">740</span></div>
+<div class="bar-row"><span class="k">玩法字数</span><span class="bar-track"><span class="bar-fill" style="width:44%"></span></span><span class="v">997</span></div>
+        </div>
+      </section>
+      <nav class="side-card side-nav" aria-label="本页目录">
+        <h2 class="side-h">本页目录</h2>
+        <a href="#sec-1">01 今日拆解</a>
+        <a href="#sec-2">02 今日可复现玩法</a>
+        <a href="#sec-3">03 来源</a>
+      </nav>
+    </aside>
+  </div>
 </main>
 
 <footer>

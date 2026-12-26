@@ -721,7 +721,21 @@ def render_index_page(entries):
     return page_shell(f"{SITE_NAME}：每天拆一个游戏数值小点", SITE_DESC, body)
 
 
-def render_entry_page(e, latest_date):
+def _sidebar_bars(stats, max_stats):
+    rows = [("引用来源", "n_sources"), ("引用角标", "cites"), ("拆解字数", "teardown_chars"), ("玩法字数", "gameplay_chars")]
+    out = []
+    for label, key in rows:
+        v = stats.get(key, 0) or 0
+        mx = (max_stats or {}).get(key) or v or 1
+        w = max(3, round(v / mx * 100))
+        out.append(
+            '<div class="bar-row"><span class="k">' + label + '</span>'
+            '<span class="bar-track"><span class="bar-fill" style="width:' + str(w) + '%"></span></span>'
+            '<span class="v">' + f"{v:,}" + '</span></div>')
+    return "\n".join(out)
+
+
+def render_entry_page(e, latest_date, payload=None, peers=None, max_stats=None):
     sources = e.get("sources") or []
     n = len(sources)
     gp = e.get("gameplay") or {}
@@ -735,6 +749,19 @@ def render_entry_page(e, latest_date):
     generated = esc(meta.get("generated_at", "")[:16].replace("T", " "))
     desc = (e.get("subtitle") or SITE_DESC)[:100]
     base = "../"
+    payload = payload or _entry_payload(e)
+    bars_html = _sidebar_bars(payload.get("stats") or {}, max_stats)
+    peers_html = ""
+    if peers:
+        links = "\n".join(
+            f'<a href="{esc(x.get("date"))}.html"><span class="so-date">{esc(x.get("date"))}</span>'
+            f'<span class="so-title">{esc(x.get("title"))}</span></a>'
+            for x in peers[:6])
+        peers_html = (
+            '      <section class="side-card">\n'
+            f'        <h2 class="side-h">《{esc(e.get("game"))}》其它期</h2>\n'
+            '        <div class="side-others">\n'
+            + links + '\n        </div>\n      </section>\n')
     body = f"""{nav_html(base, f"{latest_date}.html")}
 
 <main class="wrap">
@@ -744,36 +771,52 @@ def render_entry_page(e, latest_date):
     <p class="entry-sub">{esc(e.get("subtitle"))}</p>
     <p class="chips"><span class="chip pink">今日玩法 · {esc(gp.get("name", ""))}</span><span class="chip cyan">{n} 个来源</span><span class="chip line">自动生成</span></p>
   </header>
-  <article class="entry-body">
-    <section class="sec">
-      <h2 class="sec-h2"><b>01</b>今日拆解 · {esc(e.get("point_name", ""))}</h2>
-      <div class="prose">
+  <div class="entry-grid">
+    <article class="entry-body">
+      <section class="sec" id="sec-1">
+        <h2 class="sec-h2"><b>01</b>今日拆解 · {esc(e.get("point_name", ""))}</h2>
+        <div class="prose">
 {teardown_html}
-      </div>
-    </section>
-    <section class="sec">
-      <h2 class="sec-h2"><b>02</b>今日可复现玩法 · {esc(gp.get("name", ""))}</h2>
-      <p class="oneliner">{esc(gp.get("one_liner", ""))}</p>
-      <h3 class="sub-h">核心循环</h3>
-      <div class="prose">{md2html(gp.get("core_loop"))}</div>
-      <h3 class="sub-h">完整规则</h3>
-      <div class="prose">{md2html(gp.get("rules_md"))}</div>
-      <h3 class="sub-h">数值框架</h3>
-      <div class="prose">{md2html(gp.get("numbers_md"))}</div>
-      <h3 class="sub-h">怎么验证可复现</h3>
-      <div class="prose">{md2html(gp.get("validation_md"))}</div>
-    </section>
-    <section class="sec">
-      <h2 class="sec-h2"><b>03</b>来源</h2>
-      <ol class="sources">
+        </div>
+      </section>
+      <section class="sec" id="sec-2">
+        <h2 class="sec-h2"><b>02</b>今日可复现玩法 · {esc(gp.get("name", ""))}</h2>
+        <p class="oneliner">{esc(gp.get("one_liner", ""))}</p>
+        <h3 class="sub-h">核心循环</h3>
+        <div class="prose">{md2html(gp.get("core_loop"))}</div>
+        <h3 class="sub-h">完整规则</h3>
+        <div class="prose">{md2html(gp.get("rules_md"))}</div>
+        <h3 class="sub-h">数值框架</h3>
+        <div class="prose">{md2html(gp.get("numbers_md"))}</div>
+        <h3 class="sub-h">怎么验证可复现</h3>
+        <div class="prose">{md2html(gp.get("validation_md"))}</div>
+      </section>
+      <section class="sec" id="sec-3">
+        <h2 class="sec-h2"><b>03</b>来源</h2>
+        <ol class="sources">
 {src_items}
-      </ol>
-    </section>
-    <div class="entry-foot">
-      <span>{SITE_NAME} · 自动生成于 {generated}（北京时间） · 模型 {esc(meta.get("model", ""))}</span>
-      <span>内容由自动管线基于上列公开来源生成；引自来源的数字请在原文中核对。</span>
-    </div>
-  </article>
+        </ol>
+      </section>
+      <div class="entry-foot">
+        <span>{SITE_NAME} · 自动生成于 {generated}（北京时间） · 模型 {esc(meta.get("model", ""))}</span>
+        <span>内容由自动管线基于上列公开来源生成；引自来源的数字请在原文中核对。</span>
+      </div>
+    </article>
+    <aside class="entry-side">
+      <section class="side-card">
+        <h2 class="side-h">本期数据</h2>
+        <div class="bars">
+{bars_html}
+        </div>
+      </section>
+      <nav class="side-card side-nav" aria-label="本页目录">
+        <h2 class="side-h">本页目录</h2>
+        <a href="#sec-1">01 今日拆解</a>
+        <a href="#sec-2">02 今日可复现玩法</a>
+        <a href="#sec-3">03 来源</a>
+      </nav>
+{peers_html}    </aside>
+  </div>
 </main>
 
 {footer_html(base)}"""
@@ -901,10 +944,16 @@ def render_site():
         e["_no"] = f"{i + 1:03d}"
     latest = entries[0]["date"] if entries else ""
     ENTRY_PAGES.mkdir(parents=True, exist_ok=True)
-    for e in entries:
-        (ENTRY_PAGES / f"{e['date']}.html").write_text(render_entry_page(e, latest), encoding="utf-8")
-    (ROOT / "index.html").write_text(render_index_page(entries), encoding="utf-8")
     payload = [_entry_payload(e) for e in entries]
+    payload_by_date = {x["date"]: x for x in payload}
+    max_stats = {}
+    for k in ("n_sources", "cites", "teardown_chars", "gameplay_chars"):
+        max_stats[k] = max([(x["stats"].get(k) or 0) for x in payload] or [0])
+    for e in entries:
+        peers = [x for x in entries if x.get("game") == e.get("game") and x.get("date") != e.get("date")]
+        (ENTRY_PAGES / f"{e['date']}.html").write_text(
+            render_entry_page(e, latest, payload_by_date.get(e.get("date")), peers, max_stats), encoding="utf-8")
+    (ROOT / "index.html").write_text(render_index_page(entries), encoding="utf-8")
     data_json = json.dumps(payload, ensure_ascii=False).replace("</", "<\\/")
     (ROOT / "dex.html").write_text(render_dex_page(payload, data_json, latest), encoding="utf-8")
     (ROOT / "cards.html").write_text(render_cards_page(data_json, latest), encoding="utf-8")
