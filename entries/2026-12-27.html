@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>将魂录抗灭数值拆解 · 数值日拆</title>
+<meta name="description" content="拆解将魂录的阵营抗灭抵消机制与极限化卡点设计">
+<meta property="og:type" content="website">
+<meta property="og:title" content="将魂录抗灭数值拆解 · 数值日拆">
+<meta property="og:description" content="拆解将魂录的阵营抗灭抵消机制与极限化卡点设计">
+<meta property="og:image" content="https://xuehai3-cyber.github.io/numeric-daily/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#191a1d">
+<link rel="stylesheet" href="../assets/g1.css">
+</head>
+<body>
+<header class="top wrap">
+  <a class="logo" href="../index.html">数值<i>日拆</i></a>
+  <nav aria-label="主导航">
+    <a href="../index.html#issues">往期</a>
+    <a href="../index.html#how">方法</a>
+    <a href="../dex.html">图鉴</a>
+    <a href="../cards.html">卡牌库</a>
+  </nav>
+  <a class="pill" href="2026-12-27.html">读最新一期 →</a>
+</header>
+
+<main class="wrap">
+  <header class="entry-head">
+    <p class="kicker">2026-12-27 · 《三国志幻想大陆》 · 将魂录系统</p>
+    <h1 class="entry-title">将魂录抗灭数值拆解</h1>
+    <p class="entry-sub">拆解将魂录的阵营抗灭抵消机制与极限化卡点设计</p>
+    <p class="chips"><span class="chip pink">今日玩法 · 破阵演武</span><span class="chip cyan">5 个来源</span><span class="chip line">自动生成</span></p>
+  </header>
+  <div class="entry-grid">
+    <article class="entry-body">
+      <section class="sec" id="sec-1">
+        <h2 class="sec-h2"><b>01</b>今日拆解 · 将魂录抗灭属性的对冲与极限压缩</h2>
+        <div class="prose">
+<h3>事实与数字</h3>
+<p>将魂录提供三种属性加成：三维（生命/攻击/防御）、阵营抗灭、怒气 <sup class="cite"><a href="#src-5">5</a></sup>。阵营抗灭指对魏蜀吴群四个阵营的免伤与增伤 <sup class="cite"><a href="#src-5">5</a></sup>。资源存在兑换比例：橙色将魂消耗将魂精华1250，紫色消耗300，蓝色消耗80 <sup class="cite"><a href="#src-4">4</a></sup>。各章节数量分布为：第一章536个阵图，第二章506个，第四章298个 <sup class="cite"><a href="#src-3">3</a></sup>。</p>
+<h3>规律归纳与公式验证</h3>
+<p>来源指出，前三章能提供约300点抗灭，超过300的部分只能靠第四章提升 <sup class="cite"><a href="#src-2">2</a></sup>。并提到前三章性价比是第四章的2倍 <sup class="cite"><a href="#src-1">1</a></sup>。
+推演：假设前三章每单位金魂投入获得的抗灭收益为x，第四章为x/2。若玩家A投入50个金魂于前三章，获得灭属性增量：Δ灭 = 50x = 100（推演值）。玩家B投入100个金魂于第四章，获得抗属性增量：Δ抗 = 100 × (x/2) = 100（推演值）。这完美印证了来源中“B比A多的100抗靠第四章需约100个金魂，而A比B多的100灭只需50个金魂”的结论 <sup class="cite"><a href="#src-2">2</a></sup>。
+只能观察到规律，推不出完整的非线性公式，但分段线性关系成立：前三章性价比斜率是第四章的2倍。</p>
+<h3>策划为什么用这些数字</h3>
+<p>推测：策划将前三章设为2倍性价比，是为了给平民玩家一个低门槛的属性底线。300点左右的抗灭基数 <sup class="cite"><a href="#src-2">2</a></sup> 是一个锚点，保证所有玩家在开服5个月内具备基础PVP生存力。
+抗灭抵消机制是核心：当双方抗灭数值对等时，将魂录作用为0 <sup class="cite"><a href="#src-2">2</a></sup>。这意味着均点玩家（400灭400抗）在面对极限玩家（600抗200灭）时，只要极限玩家的抗值超过均点玩家的灭值，多出的部分就是纯粹的有效免伤。推测：此机制旨在惩罚均点，逼迫玩家在中后期二选一走极限路线，从而配合拍卖行系统 <sup class="cite"><a href="#src-1">1</a></sup> 产生社交付费卡点。
+此外，抗属性减伤存在70%上限，而灭无上限 <sup class="cite"><a href="#src-2">2</a></sup>。推测：策划通过不对称上下限，控制了抗队内战的时长（防拖死），同时保留了灭队在PVP中的爆发绝对优势。</p>
+<p>结论：将魂录通过“前三章2倍性价比锚点”与“抗灭对冲抵消”两个数值机制，实现了平民基础体验保底与中高端极限付费的分层。</p>
+        </div>
+      </section>
+      <section class="sec" id="sec-2">
+        <h2 class="sec-h2"><b>02</b>今日可复现玩法 · 破阵演武</h2>
+        <p class="oneliner">有限资源下分配攻防阵营属性的博弈对战</p>
+        <h3 class="sub-h">核心循环</h3>
+        <div class="prose"><p>玩家在棋盘上夺取不同阵营的节点，将有限资源分配到“破阵（灭）”与“固守（抗）”两条线。每次布防后，系统匹配另一位玩家阵容进行自动演算。玩家观察战报中的伤害抵消情况，重置加点，再次挑战。因为抗灭属性相互抵消，玩家必须根据当前匹配池主流阵容猜测对手的极限方向，不断调整自身的阵营侧重，形成“侦察-布阵-演算-修正”的循环。</p></div>
+        <h3 class="sub-h">完整规则</h3>
+        <div class="prose"><h3>玩家动作</h3>
+<ul>
+<li><strong>选取阵营</strong>：每局开始，玩家从魏、蜀、吴、群四个阵营中确定本局主修阵营（决定造成伤害的基础属性）。</li>
+<li><strong>分配资源</strong>：玩家获得100点“阵魂值”（设计值）。需将其分配到4个阵营的抗性与灭性上。每点阵魂值转化为1点抗或1点灭。</li>
+<li><strong>布阵演武</strong>：确认分配后，系统从牌库中随机抽取一张敌方阵容卡进行对战。</li>
+</ul>
+<h3>资源与限制</h3>
+<ul>
+<li>总阵魂值固定为100（设计值），不可超出。</li>
+<li>每个阵营的抗与灭最高上限为60点（设计值），防止全堆单一属性。</li>
+<li>抗减伤上限为70%，灭增伤无上限（设计值）。</li>
+</ul>
+<h3>胜负条件</h3>
+<ul>
+<li>战斗自动进行，最多5回合。</li>
+<li>若玩家在5回合内将敌方全员血量降至0，则获胜并积1分；否则失败扣1分。</li>
+<li>每日进行5轮匹配，累计积分决定段位奖励。</li>
+</ul></div>
+        <h3 class="sub-h">数值框架</h3>
+        <div class="prose"><p>以下均为设计值。</p>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>初始值</th>
+<th>取值范围</th>
+<th>调整方向</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>总阵魂值</td>
+<td>100</td>
+<td>80~120</td>
+<td>调高则属性溢出严重，调低则博弈空间不足</td>
+</tr>
+<tr>
+<td>单属性上限</td>
+<td>60</td>
+<td>40~80</td>
+<td>调低促使均点，调高鼓励极端专精</td>
+</tr>
+<tr>
+<td>抗减伤上限</td>
+<td>70%</td>
+<td>60%~80%</td>
+<td>调高拉长战斗时长，调低削弱防御流派</td>
+</tr>
+<tr>
+<td>基础血量</td>
+<td>10000</td>
+<td>5000~20000</td>
+<td>与单回合伤害均值挂钩</td>
+</tr>
+</tbody>
+</table>
+<p><strong>伤害公式（设计值）</strong>：
+实际伤害 = 基础攻击力 × (1 + 己方对应阵营灭 - 敌方对应阵营抗) × 技能倍率，且若(己方灭 - 敌方抗)为负，则乘以0.3（即伤害大幅衰减但不为0）。</p>
+<p><strong>抗减伤公式（设计值）</strong>：
+实际免伤率 = 敌方阵营抗 ÷ (敌方阵营抗 + 100)。当抗达到233时，免伤率达70%触及上限。</p>
+<p>调整原则：若测试中发现均点玩家胜率超过30%，说明属性上限过高或总资源过多，需下调单属性上限。</p></div>
+        <h3 class="sub-h">怎么验证可复现</h3>
+        <div class="prose"><h3>纸面原型验证</h3>
+<p>用Excel或纸牌制作4张不同阵营的敌人卡（例如：蜀国卡，灭蜀50抗蜀10）。玩家用100阵魂值分配后，手动代入伤害公式计算5回合战果。</p>
+<h3>跑局数量</h3>
+<p>安排5名测试者，每人随机抽10轮敌卡，共计50局对战。</p>
+<h3>观察指标</h3>
+<ol>
+<li><strong>极端流胜率</strong>：极限点法（如60抗蜀0灭蜀）胜率是否在60%以上？若低于50%，说明抗的减伤公式系数太低，需调低公式中的分母。</li>
+<li><strong>均点惩罚</strong>：均点玩家（25抗25灭全阵营）胜率是否低于20%？若均点胜率过高，说明对冲机制未生效，需检查总阵魂值是否太少。</li>
+<li><strong>回合时长</strong>：80%以上的对局是否在3-5回合内结束？若经常打满5回合未分胜负，说明基础血量或抗上限过高。</li>
+</ol></div>
+      </section>
+      <section class="sec" id="sec-3">
+        <h2 class="sec-h2"><b>03</b>来源</h2>
+        <ol class="sources">
+        <li id="src-1"><a href="https://wiki.biligame.com/sgzhx/%E5%B0%86%E9%AD%82%E5%BD%95%E7%B3%BB%E7%BB%9F-%E5%85%BB%E6%88%90%E6%80%9D%E8%B7%AF" target="_blank" rel="noopener">将魂录系统-养成思路 - 三国志幻想大陆WIKI_BWIKI_哔哩哔哩</a><span class="src-host">wiki.biligame.com</span></li>
+        <li id="src-2"><a href="https://wiki.biligame.com/sgzhx/%E5%B0%86%E9%AD%82%E5%BD%95%E7%B3%BB%E7%BB%9F-%E8%BF%9B%E9%98%B6%E5%88%86%E6%9E%90" target="_blank" rel="noopener">将魂录系统-进阶分析 - 三国志幻想大陆WIKI_BWIKI_哔哩哔哩</a><span class="src-host">wiki.biligame.com</span></li>
+        <li id="src-3"><a href="https://www.doyo.cn/news/68916.html" target="_blank" rel="noopener">三国志幻想大陆将魂录系统详解 将魂录通用阵图一览 - 逗游网</a><span class="src-host">www.doyo.cn</span></li>
+        <li id="src-4"><a href="https://www.9game.cn/news/4528441.html" target="_blank" rel="noopener">《三国志幻想大陆》将魂怎么玩 将魂录系统玩法详解_九游手机游戏</a><span class="src-host">www.9game.cn</span></li>
+        <li id="src-5"><a href="https://www.9game.cn/sgzhxdl/9520293.html" target="_blank" rel="noopener">三国志幻想大陆将魂录攻略 将魂录玩法介绍_三国志幻想大陆_九游手机游戏</a><span class="src-host">www.9game.cn</span></li>
+        </ol>
+      </section>
+      <div class="entry-foot">
+        <span>数值日拆 · 自动生成于 2026-12-27 13:34（北京时间） · 模型 glm-4.7</span>
+        <span>内容由自动管线基于上列公开来源生成；引自来源的数字请在原文中核对。</span>
+      </div>
+    </article>
+    <aside class="entry-side">
+      <section class="side-card">
+        <h2 class="side-h">本期数据</h2>
+        <div class="bars">
+<div class="bar-row"><span class="k">引用来源</span><span class="bar-track"><span class="bar-fill" style="width:100%"></span></span><span class="v">5</span></div>
+<div class="bar-row"><span class="k">引用角标</span><span class="bar-track"><span class="bar-fill" style="width:52%"></span></span><span class="v">11</span></div>
+<div class="bar-row"><span class="k">拆解字数</span><span class="bar-track"><span class="bar-fill" style="width:46%"></span></span><span class="v">844</span></div>
+<div class="bar-row"><span class="k">玩法字数</span><span class="bar-track"><span class="bar-fill" style="width:52%"></span></span><span class="v">1,164</span></div>
+        </div>
+      </section>
+      <nav class="side-card side-nav" aria-label="本页目录">
+        <h2 class="side-h">本页目录</h2>
+        <a href="#sec-1">01 今日拆解</a>
+        <a href="#sec-2">02 今日可复现玩法</a>
+        <a href="#sec-3">03 来源</a>
+      </nav>
+      <section class="side-card">
+        <h2 class="side-h">《三国志幻想大陆》其它期</h2>
+        <div class="side-others">
+<a href="2026-12-25.html"><span class="so-date">2026-12-25</span><span class="so-title">拆武将升星与进阶的分层卡点</span></a>
+        </div>
+      </section>
+    </aside>
+  </div>
+</main>
+
+<footer>
+  <div class="in">
+    <span>数值日拆 · 2026</span>
+    <span><a href="../index.html#issues">往期</a> · <a href="../dex.html">图鉴</a> · <a href="../cards.html">卡牌库</a> · <a href="https://github.com/xuehai3-cyber/numeric-daily">GitHub 源码</a></span>
+    <span>内容由自动管线生成，引用数字请以来源原文为准</span>
+  </div>
+</footer>
+</body>
+</html>
