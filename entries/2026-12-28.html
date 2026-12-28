@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>小冰冰传奇抽卡保底区间拆解 · 数值日拆</title>
+<meta name="description" content="拆解「4抽必出1英雄」的区间制伪随机及补偿机制">
+<meta property="og:type" content="website">
+<meta property="og:title" content="小冰冰传奇抽卡保底区间拆解 · 数值日拆">
+<meta property="og:description" content="拆解「4抽必出1英雄」的区间制伪随机及补偿机制">
+<meta property="og:image" content="https://xuehai3-cyber.github.io/numeric-daily/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#191a1d">
+<link rel="stylesheet" href="../assets/g1.css">
+</head>
+<body>
+<header class="top wrap">
+  <a class="logo" href="../index.html">数值<i>日拆</i></a>
+  <nav aria-label="主导航">
+    <a href="../index.html#issues">往期</a>
+    <a href="../index.html#how">方法</a>
+    <a href="../dex.html">图鉴</a>
+    <a href="../cards.html">卡牌库</a>
+  </nav>
+  <a class="pill" href="2026-12-28.html">读最新一期 →</a>
+</header>
+
+<main class="wrap">
+  <header class="entry-head">
+    <p class="kicker">2026-12-28 · 《小冰冰传奇》 · 酒馆抽卡（钻石十连）</p>
+    <h1 class="entry-title">小冰冰传奇抽卡保底区间拆解</h1>
+    <p class="entry-sub">拆解「4抽必出1英雄」的区间制伪随机及补偿机制</p>
+    <p class="chips"><span class="chip pink">今日玩法 · 星辉矿脉</span><span class="chip cyan">4 个来源</span><span class="chip line">自动生成</span></p>
+  </header>
+  <div class="entry-grid">
+    <article class="entry-body">
+      <section class="sec" id="sec-1">
+        <h2 class="sec-h2"><b>01</b>今日拆解 · 酒馆钻石抽卡的区间必出与双卡抑制</h2>
+        <div class="prose">
+<h3>摆事实与数字</h3>
+<p>根据玩家实测图解，钻石抽奖的设定是「4必出1」，即每4次抽奖为一个区间，必出1个英雄（可以是三星、二星或一星）<sup class="cite"><a href="#src-2">2</a></sup>。同时存在紫装掉落替代英雄的情况<sup class="cite"><a href="#src-2">2</a></sup>。</p>
+<p>文中记录了连续10个区间的产出序列：</p>
+<ul>
+<li>第1区间：英雄为骨弓 <sup class="cite"><a href="#src-2">2</a></sup></li>
+<li>第2区间：英雄为蓝胖 <sup class="cite"><a href="#src-2">2</a></sup></li>
+<li>第3区间：2号位出小小，下半部分无英雄 <sup class="cite"><a href="#src-2">2</a></sup></li>
+<li>第4区间：巫妖（已有转化为18碎片）<sup class="cite"><a href="#src-2">2</a></sup></li>
+<li>第5区间：冰女和风行（其一为必出点，另一为随机掉落）<sup class="cite"><a href="#src-2">2</a></sup></li>
+<li>第6区间：无英雄，只有紫装 <sup class="cite"><a href="#src-2">2</a></sup></li>
+<li>第9区间：风行转化为30碎片，蓝胖转化为7碎片 <sup class="cite"><a href="#src-2">2</a></sup></li>
+</ul>
+<p>来源2中记录了碎片转化数量：巫妖18碎片、风行30碎片、蓝胖7碎片。但来源未给出这些碎片数量与英雄星级的对应公式。</p>
+<p>来源1提到怀旧服兑换码可获取「召唤券*10」<sup class="cite"><a href="#src-1">1</a></sup>，即一次十连抽的券。来源4未涉及抽卡数值细节。</p>
+<h3>归纳公式或规律</h3>
+<p><strong>规律1：区间长度 = 4</strong></p>
+<p>每4次抽奖构成一个区间，区间内必出1个英雄。验证：</p>
+<ul>
+<li>来源2第1区间4个位置，英雄在某一位置出现</li>
+<li>来源2第2区间4个位置，英雄在某一位置出现</li>
+</ul>
+<p>无法从来源中归纳出英雄在区间内具体出现位置的概率分布公式，只能观察到「4抽内必出1」的规律。</p>
+<p><strong>规律2：双卡抑制机制</strong></p>
+<p>来源2明确记录：若上一个区间出现双卡（即一个区间出了2个英雄），则下一个区间不出现英雄。验证：</p>
+<ul>
+<li>第5区间出了冰女+风行（双卡），第6区间无英雄 <sup class="cite"><a href="#src-2">2</a></sup></li>
+<li>第8区间前半部分出修补匠，后半部分无英雄 <sup class="cite"><a href="#src-2">2</a></sup></li>
+</ul>
+<p><strong>规律3：碎片转化规律</strong></p>
+<p>来源中出现的碎片数据：巫妖18、风行30、蓝胖7 <sup class="cite"><a href="#src-2">2</a></sup>。推测这可能与英雄星级有关（1星=少碎片，3星=多碎片），但来源中未给出星级与碎片数量的对应表，无法归纳公式。</p>
+<p>只能观察到：已有英雄重复获取时转化为碎片，不同英雄转化碎片数量不同。</p>
+<h3>策划为什么用这些数字</h3>
+<p><strong>推测1：区间长度4是为了平滑单抽体验。</strong> 4抽必出的设计意味着玩家单抽最多3次落空，第4次必中。推测策划选择4而非更大的数字（如10），是为了让单抽玩家不会长时间感到挫败；选择4而非更小的数字（如2），是为了让十连抽（10次）能覆盖2.5个区间，让十连玩家感到「赚到了」——十连至少触发2次必出，且有概率触发第3次。</p>
+<p><strong>推测2：双卡抑制是为了控制产出上限。</strong> 如果允许连续双卡，玩家在极端运气下可能十连出5-6个英雄，破坏经济系统。推测双卡抑制让产出方差可控：每个区间要么出1个英雄，要么出2个但下个区间归零，相当于2个区间最多产出2个英雄。</p>
+<p><strong>推测3：碎片转化是为了避免「抽到就废」的体验。</strong> 重复英雄转化为碎片（来源2中巫妖18、风行30、蓝胖7），推测碎片用于英雄升星，让重复抽取仍有价值，维持抽卡动力。</p>
+<p><strong>推测4：十连抽赠送召唤券（来源1的兑换码给10张券）推测是为了降低抽卡门槛、拉新留存。</strong> 免费十连让玩家体验到抽卡快感，建立心理锚点后更容易付费。</p>
+<h3>结论</h3>
+<p>4抽必出的区间制伪随机配合双卡抑制，在保证玩家基础体验下限的同时控制了产出上限，是卡牌手游早期保底设计的经典范式。</p>
+<blockquote>
+<p>注：本拆解主要依据来源2的玩家实测图解，该来源为单一样本观察，非官方公开概率表。来源3页面已失效（404），无法提供交叉验证。来源1和来源4未涉及具体抽卡概率数值。</p>
+</blockquote>
+        </div>
+      </section>
+      <section class="sec" id="sec-2">
+        <h2 class="sec-h2"><b>02</b>今日可复现玩法 · 星辉矿脉</h2>
+        <p class="oneliner">区间保底+连击抑制的抽卡式挖矿</p>
+        <h3 class="sub-h">核心循环</h3>
+        <div class="prose"><p>玩家花费能量点进行「勘探」（即抽卡），每4次勘探构成一个矿脉区间，区间内必出1颗宝石。宝石用于升级装备、解锁新矿层。玩家还会遇到「双脉共振」（一个区间出2颗宝石），触发后下一个区间矿脉枯竭（无宝石），形成风险与收益的博弈。玩家反复勘探→收集宝石→升级→解锁更深层矿脉→获得更高品质宝石，形成「越挖越想挖」的循环。</p></div>
+        <h3 class="sub-h">完整规则</h3>
+        <div class="prose"><h3>玩家动作</h3>
+<ul>
+<li><strong>勘探</strong>：花费能量点进行1次抽取，获得矿石或宝石。</li>
+<li><strong>连勘</strong>：花费10倍能量进行10次勘探（相当于十连）。</li>
+<li><strong>合成</strong>：将宝石碎片合成为完整宝石。</li>
+<li><strong>镶嵌</strong>：将宝石镶嵌到装备槽位，提升属性。</li>
+</ul>
+<h3>资源与限制</h3>
+<ul>
+<li><strong>能量点</strong>：每5分钟恢复1点，上限100点（设计值）。</li>
+<li><strong>宝石碎片</strong>：重复获得已有宝石时转化为碎片，用于合成升星。</li>
+<li><strong>矿层</strong>：从第1层开始，每层有不同的宝石池和碎片产出倍率。</li>
+</ul>
+<h3>核心机制</h3>
+<ol>
+<li><strong>区间必出</strong>：每4次勘探为1个矿脉区间。区间内前3次未出宝石时，第4次必出。</li>
+<li><strong>双脉共振</strong>：一个区间内出2颗宝石的概率为15%（设计值）。触发后，下一个区间标记为「枯竭」，该区间4次勘探均不出宝石。</li>
+<li><strong>碎片转化</strong>：重复获得宝石时，按星级转化为碎片（1星→5碎片，2星→15碎片，3星→40碎片，设计值）。</li>
+<li><strong>品质递进</strong>：矿层越深，高品质宝石出现概率越高。第1-3层只有1星宝石，第4-6层解锁2星，第7层起解锁3星。</li>
+</ol>
+<h3>胜负条件</h3>
+<ul>
+<li>无严格胜负。目标为：在7天内累计镶嵌宝石总星级达到50星（设计值），解锁「星辉矿主」称号。</li>
+<li>每日排行榜：按当日获得宝石总星级排名。</li>
+</ul></div>
+        <h3 class="sub-h">数值框架</h3>
+        <div class="prose"><h3>关键数值表（均为设计值）</h3>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>初始值</th>
+<th>取值范围</th>
+<th>调整方向</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>区间长度</td>
+<td>4</td>
+<td>3-6</td>
+<td>调小→更友好；调大→更硬核</td>
+</tr>
+<tr>
+<td>双脉共振概率</td>
+<td>15%</td>
+<td>5%-25%</td>
+<td>调高→波动大、更刺激；调低→更平稳</td>
+</tr>
+<tr>
+<td>枯竭区间长度</td>
+<td>1</td>
+<td>1-2</td>
+<td>调大→惩罚更重，需谨慎</td>
+</tr>
+<tr>
+<td>能量上限</td>
+<td>100</td>
+<td>60-200</td>
+<td>调高→单次可玩更久</td>
+</tr>
+<tr>
+<td>能量恢复(每5分钟)</td>
+<td>1</td>
+<td>1-3</td>
+<td>调高→回流派玩家更友好</td>
+</tr>
+<tr>
+<td>1星碎片转化</td>
+<td>5</td>
+<td>3-10</td>
+<td>调高→重复抽取价值更高</td>
+</tr>
+<tr>
+<td>2星碎片转化</td>
+<td>15</td>
+<td>10-25</td>
+<td>同上</td>
+</tr>
+<tr>
+<td>3星碎片转化</td>
+<td>40</td>
+<td>30-60</td>
+<td>同上</td>
+</tr>
+<tr>
+<td>升星碎片需求</td>
+<td>当前星级×20</td>
+<td>线性/二次增长</td>
+<td>调高→延长养成线</td>
+</tr>
+</tbody>
+</table>
+<h3>核心公式</h3>
+<ul>
+<li><strong>单次出宝石概率</strong>：p = 1 / 区间内剩余次数（动态调整，保证区间内必出）</li>
+<li><strong>双脉共振触发</strong>：每个区间开始时roll一次，概率15%，若触发则该区间第1次和第4次均出宝石</li>
+<li><strong>枯竭判定</strong>：若上一区间触发双脉，当前区间强制标记枯竭，出宝石概率=0</li>
+<li><strong>碎片需求</strong>：从n星升到n+1星需要 n×20 颗碎片（设计值）</li>
+</ul>
+<h3>调整原则</h3>
+<ul>
+<li>若玩家反馈「枯竭惩罚太重」：将枯竭区间长度从1改为0.5（即2次勘探无产出），或将双脉概率降至10%。</li>
+<li>若玩家反馈「重复宝石没用」：提高碎片转化数量，或增加碎片商店（可用碎片兑换其他资源）。</li>
+</ul></div>
+        <h3 class="sub-h">怎么验证可复现</h3>
+        <div class="prose"><h3>纸面验证方案</h3>
+<p>用Excel或纸笔模拟跑10轮（每轮=10个区间=40次勘探），记录以下指标：</p>
+<ol>
+<li><strong>宝石产出总量</strong>：10轮共出多少颗宝石？与理论值（每区间1颗，共100颗）对比，偏差应在±15%以内。</li>
+<li><strong>枯竭触发频率</strong>：10轮中触发了多少次双脉→枯竭？实际频率应接近15%×区间数。</li>
+<li><strong>碎片积累速度</strong>：10轮后玩家能升几颗宝石的星？目标为3-5颗升1星，验证养成节奏是否合理。</li>
+<li><strong>极端情况</strong>：是否出现连续3轮枯竭？若出现，说明惩罚过重，需降低双脉概率或缩短枯竭长度。</li>
+</ol>
+<h3>通过标准</h3>
+<ul>
+<li>宝石产出偏差≤15%</li>
+<li>枯竭触发频率在10%-20%之间</li>
+<li>10轮后至少3颗宝石可升1星</li>
+<li>无连续3轮枯竭</li>
+</ul>
+<p>若不通过，按数值框架中的调整方向修改参数后重跑。</p></div>
+      </section>
+      <section class="sec" id="sec-3">
+        <h2 class="sec-h2"><b>03</b>来源</h2>
+        <ol class="sources">
+        <li id="src-1"><a href="https://www.9game.cn/news/8637425.html" target="_blank" rel="noopener">小冰冰传奇怀旧服十连抽兑换码介绍_九游手机游戏</a><span class="src-host">www.9game.cn</span></li>
+        <li id="src-2"><a href="https://a.9game.cn/dtcq/271482.html" target="_blank" rel="noopener">小冰冰传奇钻石抽奖技巧 小编亲测图解_小冰冰传奇_九游手机游戏</a><span class="src-host">a.9game.cn</span></li>
+        <li id="src-3"><a href="https://zh.moegirl.org.cn/小冰冰传奇" target="_blank" rel="noopener">小冰冰传奇 - 萌娘百科 万物皆可萌的百科全书</a><span class="src-host">zh.moegirl.org.cn</span></li>
+        <li id="src-4"><a href="https://zh.wikipedia.org/wiki/小冰冰传奇" target="_blank" rel="noopener">小冰冰传奇</a><span class="src-host">zh.wikipedia.org</span></li>
+        </ol>
+      </section>
+      <div class="entry-foot">
+        <span>数值日拆 · 自动生成于 2026-12-28 14:10（北京时间） · 模型 glm-4.7</span>
+        <span>内容由自动管线基于上列公开来源生成；引自来源的数字请在原文中核对。</span>
+      </div>
+    </article>
+    <aside class="entry-side">
+      <section class="side-card">
+        <h2 class="side-h">本期数据</h2>
+        <div class="bars">
+<div class="bar-row"><span class="k">引用来源</span><span class="bar-track"><span class="bar-fill" style="width:80%"></span></span><span class="v">4</span></div>
+<div class="bar-row"><span class="k">引用角标</span><span class="bar-track"><span class="bar-fill" style="width:62%"></span></span><span class="v">13</span></div>
+<div class="bar-row"><span class="k">拆解字数</span><span class="bar-track"><span class="bar-fill" style="width:74%"></span></span><span class="v">1,354</span></div>
+<div class="bar-row"><span class="k">玩法字数</span><span class="bar-track"><span class="bar-fill" style="width:69%"></span></span><span class="v">1,561</span></div>
+        </div>
+      </section>
+      <nav class="side-card side-nav" aria-label="本页目录">
+        <h2 class="side-h">本页目录</h2>
+        <a href="#sec-1">01 今日拆解</a>
+        <a href="#sec-2">02 今日可复现玩法</a>
+        <a href="#sec-3">03 来源</a>
+      </nav>
+      <section class="side-card">
+        <h2 class="side-h">《小冰冰传奇》其它期</h2>
+        <div class="side-others">
+<a href="2026-12-26.html"><span class="so-date">2026-12-26</span><span class="so-title">体力恢复与关卡消耗的阶梯设计</span></a>
+        </div>
+      </section>
+    </aside>
+  </div>
+</main>
+
+<footer>
+  <div class="in">
+    <span>数值日拆 · 2026</span>
+    <span><a href="../index.html#issues">往期</a> · <a href="../dex.html">图鉴</a> · <a href="../cards.html">卡牌库</a> · <a href="https://github.com/xuehai3-cyber/numeric-daily">GitHub 源码</a></span>
+    <span>内容由自动管线生成，引用数字请以来源原文为准</span>
+  </div>
+</footer>
+</body>
+</html>
