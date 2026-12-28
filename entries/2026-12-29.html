@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>三幻神兵气势机制拆解与节奏原型 · 数值日拆</title>
+<meta name="description" content="拆解气势获取与神兵释放节奏的数值关系，设计可复现的神兵链原型">
+<meta property="og:type" content="website">
+<meta property="og:title" content="三幻神兵气势机制拆解与节奏原型 · 数值日拆">
+<meta property="og:description" content="拆解气势获取与神兵释放节奏的数值关系，设计可复现的神兵链原型">
+<meta property="og:image" content="https://xuehai3-cyber.github.io/numeric-daily/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#191a1d">
+<link rel="stylesheet" href="../assets/g1.css">
+</head>
+<body>
+<header class="top wrap">
+  <a class="logo" href="../index.html">数值<i>日拆</i></a>
+  <nav aria-label="主导航">
+    <a href="../index.html#issues">往期</a>
+    <a href="../index.html#how">方法</a>
+    <a href="../dex.html">图鉴</a>
+    <a href="../cards.html">卡牌库</a>
+  </nav>
+  <a class="pill" href="2026-12-29.html">读最新一期 →</a>
+</header>
+
+<main class="wrap">
+  <header class="entry-head">
+    <p class="kicker">2026-12-29 · 《三国志幻想大陆》 · 神兵系统</p>
+    <h1 class="entry-title">三幻神兵气势机制拆解与节奏原型</h1>
+    <p class="entry-sub">拆解气势获取与神兵释放节奏的数值关系，设计可复现的神兵链原型</p>
+    <p class="chips"><span class="chip pink">今日玩法 · 神兵链</span><span class="chip cyan">5 个来源</span><span class="chip line">自动生成</span></p>
+  </header>
+  <div class="entry-grid">
+    <article class="entry-body">
+      <section class="sec" id="sec-1">
+        <h2 class="sec-h2"><b>01</b>今日拆解 · 神兵气势获取与释放节奏</h2>
+        <div class="prose">
+<h3>事实与数字</h3>
+<p>《三国志幻想大陆》中，主角可配置 3 个神兵技能位 <sup class="cite"><a href="#src-1">1</a></sup><sup class="cite"><a href="#src-5">5</a></sup>，战斗中手动释放神兵技需消耗气势 <sup class="cite"><a href="#src-1">1</a></sup><sup class="cite"><a href="#src-5">5</a></sup>。气势获取来源如下：</p>
+<ul>
+<li>每名武将普通攻击后获得 5 点气势值 <sup class="cite"><a href="#src-1">1</a></sup><sup class="cite"><a href="#src-5">5</a></sup>；</li>
+<li>每位敌方武将阵亡时获得 20 气势值 <sup class="cite"><a href="#src-1">1</a></sup><sup class="cite"><a href="#src-5">5</a></sup>。</li>
+</ul>
+<p>神兵系统含连协、升星（1–5 星）、神锻；神锻阶数上升可减少技能冷却回合数及基础消耗气势 <sup class="cite"><a href="#src-1">1</a></sup><sup class="cite"><a href="#src-3">3</a></sup><sup class="cite"><a href="#src-4">4</a></sup><sup class="cite"><a href="#src-5">5</a></sup>。</p>
+<p>玩家攻略提到「神兵节奏」概念：双方神兵释放存在错位，利用天赋可打乱敌我节奏使己方功能性最大化 <sup class="cite"><a href="#src-2">2</a></sup>。攻略还指出神锻可减少神兵技能冷却的回合数以及技能基础消耗的气势 <sup class="cite"><a href="#src-1">1</a></sup><sup class="cite"><a href="#src-5">5</a></sup>。</p>
+<h3>归纳公式</h3>
+<p>来源未给出具体每级神兵的气势消耗值与冷却回合数，只能观察到规律，推不出完整公式。</p>
+<p>可归纳的是气势获取的线性累加规律：</p>
+<ul>
+<li>公式形式：E = 5 × A + 20 × K，其中 E 为累计气势，A 为本方武将累计普通攻击次数，K 为已阵亡敌方武将数。</li>
+<li>验证 1：假设 6 武将各普攻 1 次、无人阵亡，E = 5×6 + 20×0 = 30 <sup class="cite"><a href="#src-1">1</a></sup>。</li>
+<li>验证 2：假设 6 武将各普攻 1 次、敌方阵亡 1 人，E = 5×6 + 20×1 = 50 <sup class="cite"><a href="#src-1">1</a></sup>。</li>
+</ul>
+<h3>策划为什么用这些数字</h3>
+<ul>
+<li>5 点/次：6 名武将一轮普攻共 30 点 <sup class="cite"><a href="#src-1">1</a></sup>，推测若主力神兵基础消耗约 25–30 点，正好一轮普攻后可释放一次，让神兵融入战斗节奏而非打断。</li>
+<li>20 点/人：敌方阵亡奖励是普攻的 4 倍 <sup class="cite"><a href="#src-1">1</a></sup>，推测是为了在减员阶段加速神兵释放频率，制造残局翻盘点。</li>
+<li>3 个技能位 <sup class="cite"><a href="#src-1">1</a></sup>：给玩家策略选择空间——一号位先手增伤、三号位躲清 buff <sup class="cite"><a href="#src-2">2</a></sup>，形成配置深度。</li>
+<li>神锻减少冷却与气势消耗 <sup class="cite"><a href="#src-1">1</a></sup><sup class="cite"><a href="#src-5">5</a></sup>：推测是长线养成锚点，让后期玩家通过养成获得更高的神兵释放频率，拉开前后期差距。</li>
+<li>决战赤壁每天重置一次 <sup class="cite"><a href="#src-1">1</a></sup><sup class="cite"><a href="#src-5">5</a></sup>：推测用于控制碎片产出节奏，拉日活。</li>
+</ul>
+<h3>结论</h3>
+<p>气势机制用 5 点普攻 + 20 点斩杀的线性累加，精确控制了神兵释放时机，是战斗节奏的核心节拍器。</p>
+        </div>
+      </section>
+      <section class="sec" id="sec-2">
+        <h2 class="sec-h2"><b>02</b>今日可复现玩法 · 神兵链</h2>
+        <p class="oneliner">用气势资源调度三条神兵技能链，在攻防博弈中抢节奏</p>
+        <h3 class="sub-h">核心循环</h3>
+        <div class="prose"><p>每回合双方武将自动普攻产生气势，玩家在 3 个神兵技能位上配置不同神兵并手动释放。释放消耗气势，产生伤害、减益或增益效果。敌方阵亡额外给气势，加速残局节奏。玩家想再玩一次是因为每局神兵配置顺序不同，释放时机错位会带来完全不同的战斗走向——先手增伤还是后手反清，是核心决策乐趣。</p></div>
+        <h3 class="sub-h">完整规则</h3>
+        <div class="prose"><h3>设置</h3>
+<ul>
+<li>双方各 6 名武将，排成两排，每回合按速度顺序自动普攻。</li>
+<li>每方主角有 3 个神兵技能位：一号位、二号位、三号位，可各装 1 把神兵。</li>
+<li>气势池起始为 0，上限 100。</li>
+</ul>
+<h3>气势获取</h3>
+<ul>
+<li>己方每名武将完成 1 次普攻，+5 气势。</li>
+<li>敌方每阵亡 1 名武将，己方 +20 气势。</li>
+</ul>
+<h3>神兵列表（设计值）</h3>
+<table>
+<thead>
+<tr>
+<th>神兵</th>
+<th>气势消耗</th>
+<th>冷却回合</th>
+<th>效果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>破军枪</td>
+<td>30</td>
+<td>2</td>
+<td>对敌方最高攻一列造成 120% 攻击伤害，附加 40% 易伤 2 回合</td>
+</tr>
+<tr>
+<td>济世葫</td>
+<td>25</td>
+<td>2</td>
+<td>己方全体回复 80% 攻击生命，驱散 1 个减益，怒攻增伤 30% 2 回合</td>
+</tr>
+<tr>
+<td>镇魂斧</td>
+<td>35</td>
+<td>3</td>
+<td>对敌方全体造成 100% 伤害，附加 20% 最终暴击下降 2 回合</td>
+</tr>
+</tbody>
+</table>
+<h3>玩家动作</h3>
+<ul>
+<li>每回合开始前，玩家可查看当前气势，选择是否释放某号位神兵。</li>
+<li>气势足够即可释放，释放后进入冷却。</li>
+<li>冷却中神兵不可释放。</li>
+<li>按配置位顺序释放（1→2→3 循环）或按冷却好就释放，由玩家在战斗前选择释放模式。</li>
+</ul>
+<h3>胜负条件</h3>
+<ul>
+<li>一方全部武将阵亡即败。</li>
+<li>最多 15 回合，剩余武将多者胜。</li>
+</ul></div>
+        <h3 class="sub-h">数值框架</h3>
+        <div class="prose"><p>所有数值均为设计值，用表格给出初始值与调整方向。</p>
+<h3>气势获取（设计值）</h3>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>初始值</th>
+<th>调整方向</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>普攻气势</td>
+<td>5/次</td>
+<td>降低到 3 可减慢节奏；升高到 7 加快</td>
+</tr>
+<tr>
+<td>阵亡气势</td>
+<td>20/人</td>
+<td>15–25 区间测试残局加速感</td>
+</tr>
+<tr>
+<td>气势上限</td>
+<td>100</td>
+<td>若要防囤积可降到 80</td>
+</tr>
+</tbody>
+</table>
+<h3>神兵数值（设计值）</h3>
+<table>
+<thead>
+<tr>
+<th>神兵</th>
+<th>消耗</th>
+<th>冷却</th>
+<th>伤害%</th>
+<th>效果强度</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>破军枪</td>
+<td>30</td>
+<td>2</td>
+<td>120</td>
+<td>易伤 40%</td>
+</tr>
+<tr>
+<td>济世葫</td>
+<td>25</td>
+<td>2</td>
+<td>0</td>
+<td>治疗 80%，增伤 30%</td>
+</tr>
+<tr>
+<td>镇魂斧</td>
+<td>35</td>
+<td>3</td>
+<td>100</td>
+<td>暴击降 20%</td>
+</tr>
+</tbody>
+</table>
+<h3>关键比例（设计值）</h3>
+<ul>
+<li>主力神兵消耗约等于一轮全队普攻气势（6×5=30），确保 1 回合 1 神兵的基础节奏。</li>
+<li>阵亡气势为普攻 4 倍，保证减员后节奏加快约 1 个神兵/人。</li>
+<li>葫芦消耗最低（25）但无伤害，枪中等（30）有伤害+易伤，斧最高（35）全体+强减益——消耗与效果正相关。</li>
+</ul>
+<h3>调整方向</h3>
+<ul>
+<li>若节奏太慢：降消耗或加普攻气势。</li>
+<li>若节奏太快：升消耗或加冷却。</li>
+<li>若某神兵必带：升其消耗或降效果。</li>
+</ul></div>
+        <h3 class="sub-h">怎么验证可复现</h3>
+        <div class="prose"><h3>纸面验证</h3>
+<p>用 Excel 或纸面跑 5 局对战：</p>
+<ol>
+<li>双方均装 枪+葫芦+斧，按顺序释放模式。记录每回合气势、神兵释放回合、胜负结果。</li>
+<li>一方改为 葫芦+枪+斧（葫芦前置），另一方不变，跑 3 局看先手治疗是否改变胜率。</li>
+<li>一方用按冷却释放，另一方用按顺序释放，跑 2 局看节奏错位效果。</li>
+</ol>
+<h3>看什么指标</h3>
+<ul>
+<li>每局平均释放神兵次数：应在 4–6 次，低于 3 说明气势太缺。</li>
+<li>第一把神兵释放回合：应在第 1–2 回合，若第 3 回合后才释放说明节奏太慢。</li>
+<li>胜率是否随配置变化：若某配置胜率超 70%，说明该神兵过强。</li>
+</ul>
+<h3>通过标准</h3>
+<ul>
+<li>5 局中至少 3 局出现双方神兵释放错位（不同回合释放），说明节奏博弈生效。</li>
+<li>没有任何单一配置胜率超 70%。</li>
+<li>每局回合数在 6–12 之间，不拖沓也不秒杀。</li>
+</ul></div>
+      </section>
+      <section class="sec" id="sec-3">
+        <h2 class="sec-h2"><b>03</b>来源</h2>
+        <ol class="sources">
+        <li id="src-1"><a href="https://wiki.biligame.com/sgzhx/%E7%8B%AC%E5%88%9B%E7%A5%9E%E5%85%B5%E7%B3%BB%E7%BB%9F%E8%AF%A6%E8%A7%A3" target="_blank" rel="noopener">独创神兵系统详解 - 三国志幻想大陆WIKI_BWIKI_哔哩哔哩</a><span class="src-host">wiki.biligame.com</span></li>
+        <li id="src-2"><a href="https://wiki.biligame.com/sgzhx/%E7%A5%9E%E5%85%B5%E7%82%B9%E8%AF%84%EF%BC%8C%E6%88%90%E5%B0%B1%E6%97%A0%E5%8F%8C" target="_blank" rel="noopener">神兵点评，成就无双 - 三国志幻想大陆WIKI_BWIKI_哔哩哔哩</a><span class="src-host">wiki.biligame.com</span></li>
+        <li id="src-3"><a href="https://shouyou.3dmgame.com/gl/184846.html" target="_blank" rel="noopener">三国志幻想大陆神兵系统怎么玩_神兵系统玩法攻略_3DM手游</a><span class="src-host">shouyou.3dmgame.com</span></li>
+        <li id="src-4"><a href="https://www.9game.cn/sgzhxdl/4351286.html" target="_blank" rel="noopener">《三国志幻想大陆》神兵怎么玩 神兵系统玩法教学攻略_三国志幻想大陆_九游手机游戏</a><span class="src-host">www.9game.cn</span></li>
+        <li id="src-5"><a href="https://www.9game.cn/sgzhxdl/4513632.html" target="_blank" rel="noopener">三国志幻想大陆神兵系统攻略 神兵系统玩法内容详解_三国志幻想大陆_九游手机游戏</a><span class="src-host">www.9game.cn</span></li>
+        </ol>
+      </section>
+      <div class="entry-foot">
+        <span>数值日拆 · 自动生成于 2026-12-29 02:57（北京时间） · 模型 glm-4.7</span>
+        <span>内容由自动管线基于上列公开来源生成；引自来源的数字请在原文中核对。</span>
+      </div>
+    </article>
+    <aside class="entry-side">
+      <section class="side-card">
+        <h2 class="side-h">本期数据</h2>
+        <div class="bars">
+<div class="bar-row"><span class="k">引用来源</span><span class="bar-track"><span class="bar-fill" style="width:100%"></span></span><span class="v">5</span></div>
+<div class="bar-row"><span class="k">引用角标</span><span class="bar-track"><span class="bar-fill" style="width:100%"></span></span><span class="v">25</span></div>
+<div class="bar-row"><span class="k">拆解字数</span><span class="bar-track"><span class="bar-fill" style="width:45%"></span></span><span class="v">828</span></div>
+<div class="bar-row"><span class="k">玩法字数</span><span class="bar-track"><span class="bar-fill" style="width:59%"></span></span><span class="v">1,334</span></div>
+        </div>
+      </section>
+      <nav class="side-card side-nav" aria-label="本页目录">
+        <h2 class="side-h">本页目录</h2>
+        <a href="#sec-1">01 今日拆解</a>
+        <a href="#sec-2">02 今日可复现玩法</a>
+        <a href="#sec-3">03 来源</a>
+      </nav>
+      <section class="side-card">
+        <h2 class="side-h">《三国志幻想大陆》其它期</h2>
+        <div class="side-others">
+<a href="2026-12-27.html"><span class="so-date">2026-12-27</span><span class="so-title">将魂录抗灭数值拆解</span></a>
+<a href="2026-12-25.html"><span class="so-date">2026-12-25</span><span class="so-title">拆武将升星与进阶的分层卡点</span></a>
+        </div>
+      </section>
+    </aside>
+  </div>
+</main>
+
+<footer>
+  <div class="in">
+    <span>数值日拆 · 2026</span>
+    <span><a href="../index.html#issues">往期</a> · <a href="../dex.html">图鉴</a> · <a href="../cards.html">卡牌库</a> · <a href="https://github.com/xuehai3-cyber/numeric-daily">GitHub 源码</a></span>
+    <span>内容由自动管线生成，引用数字请以来源原文为准</span>
+  </div>
+</footer>
+</body>
+</html>
