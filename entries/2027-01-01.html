@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>拆解小冰冰传奇英雄升星与溢出灵魂石 · 数值日拆</title>
+<meta name="description" content="分析碎片按初始星级按比例折算精魄的锚点设计">
+<meta property="og:type" content="website">
+<meta property="og:title" content="拆解小冰冰传奇英雄升星与溢出灵魂石 · 数值日拆">
+<meta property="og:description" content="分析碎片按初始星级按比例折算精魄的锚点设计">
+<meta property="og:image" content="https://xuehai3-cyber.github.io/numeric-daily/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#191a1d">
+<link rel="stylesheet" href="../assets/g1.css">
+</head>
+<body>
+<header class="top wrap">
+  <a class="logo" href="../index.html">数值<i>日拆</i></a>
+  <nav aria-label="主导航">
+    <a href="../index.html#issues">往期</a>
+    <a href="../index.html#how">方法</a>
+    <a href="../dex.html">图鉴</a>
+    <a href="../cards.html">卡牌库</a>
+  </nav>
+  <a class="pill" href="2027-01-01.html">读最新一期 →</a>
+</header>
+
+<main class="wrap">
+  <header class="entry-head">
+    <p class="kicker">2027-01-01 · 《小冰冰传奇》 · 英雄升星与灵魂石</p>
+    <h1 class="entry-title">拆解小冰冰传奇英雄升星与溢出灵魂石</h1>
+    <p class="entry-sub">分析碎片按初始星级按比例折算精魄的锚点设计</p>
+    <p class="chips"><span class="chip pink">今日玩法 · 星尘熔炉</span><span class="chip cyan">5 个来源</span><span class="chip line">自动生成</span></p>
+  </header>
+  <div class="entry-grid">
+    <article class="entry-body">
+      <section class="sec" id="sec-1">
+        <h2 class="sec-h2"><b>01</b>今日拆解 · 灵魂石升星消耗与溢出折算精魄规则</h2>
+        <div class="prose">
+<h3>摆事实与数字</h3>
+<p>《小冰冰传奇》里英雄升星依赖灵魂石。来源明确提到，还没有获得的英雄，集齐指定数量后可以在英雄界面召唤；已经拥有的英雄，则可消耗灵魂石提升星级 <sup class="cite"><a href="#src-1">1</a></sup>。</p>
+<p>来源还提到，从三星升到四星通常需要较多魂石，四星继续升五星还会增加消耗 <sup class="cite"><a href="#src-1">1</a></sup>。（来源里只写了“较多”“还会增加”这种描述性文字，没有给出具体的各星级消耗数字，因此无法列出具体的升星消耗表。）</p>
+<p>真正有具体数字的部分，是满星英雄溢出魂石的处理。来源提到部分服区会开启“融解精魂”玩法，按英雄初始星级折算：</p>
+<ul>
+<li>初始一星英雄魂石按一比一转为纯净精魄 <sup class="cite"><a href="#src-1">1</a></sup></li>
+<li>初始二星英雄按一比二转化 <sup class="cite"><a href="#src-1">1</a></sup></li>
+<li>初始三星英雄按一比四转为升华精魄 <sup class="cite"><a href="#src-1">1</a></sup></li>
+</ul>
+<p>（来源没有写折算后的精魄在兑换商店里各自值多少钱、能换什么具体道具，因此这部分不展开。）</p>
+<h3>归纳公式或规律</h3>
+<p>从上面的折算比例里，能归纳出一个很简单的规律：每颗魂石折算的精魄数，正好等于英雄的初始星级。</p>
+<p>公式形式：</p>
+<blockquote>
+<p>单颗魂石折算精魄数 = 英雄初始星级</p>
+</blockquote>
+<p>用来源里的数据点验证：</p>
+<ul>
+<li>初始一星：1 × 1 = 1 个纯净精魄，与来源“一比一”吻合 <sup class="cite"><a href="#src-1">1</a></sup></li>
+<li>初始二星：1 × 2 = 2 个，与来源“一比二”吻合 <sup class="cite"><a href="#src-1">1</a></sup></li>
+<li>初始三星：1 × 4 = 4 个升华精魄，与来源“一比四”吻合 <sup class="cite"><a href="#src-1">1</a></sup></li>
+</ul>
+<p>这里有个细节：三星的系数是 4，不是 3。也就是说，它不是严格的“星级 = 系数”的线性关系，而是 1→1、2→2、3→4。尝试用二次函数拟合（y = ax² + bx + c）：</p>
+<ul>
+<li>代入 (1,1)、(2,2)、(3,4) 解出 a = 0.5、b = -0.5、c = 1</li>
+<li>公式：y = 0.5x² - 0.5x + 1</li>
+</ul>
+<p>验证：x=1 时 y=1，x=2 时 y=2，x=3 时 y=4，三点都对上。但来源只给了这三个档位 <sup class="cite"><a href="#src-1">1</a></sup>，没有四星、五星的折算数据，所以这个二次公式能不能外推到更高初始星级，无法从来源里验证，只能如实写：在来源给定的三档数据内，符合 y = 0.5x² - 0.5x + 1，但不能确认更高星级是否沿用。</p>
+<h3>策划为什么用这些数字</h3>
+<p>推测有几个目的：</p>
+<ul>
+<li>
+<p><strong>用初始星级做价值锚点。</strong> 初始三星英雄本身获取难度高、升星消耗大 <sup class="cite"><a href="#src-1">1</a></sup>，溢出魂石的“含金量”理应比一星英雄高。系数从 1 跳到 4，是在告诉玩家“三星英雄的碎片更值钱，不要随便融”，制造心理锚点 <sup class="cite"><a href="#src-1">1</a></sup>。</p>
+</li>
+<li>
+<p><strong>卡住冷门英雄的转化效率。</strong> 来源明确说，冷门英雄即使魂石溢出很多，也不代表值得继续投入 <sup class="cite"><a href="#src-1">1</a></sup>。按一比四折算升华精魄 <sup class="cite"><a href="#src-1">1</a></sup>，表面上看三星溢出很划算，但来源紧接着强调“升华精魄价值更高，优先换取能直接提升主力阵容的资源” <sup class="cite"><a href="#src-1">1</a></sup>，推测策划是想让玩家把高价值精魄导向主力培养，而不是让玩家觉得“冷门英雄溢出 = 免费提全员战力”。</p>
+</li>
+<li>
+<p><strong>平滑前期、卡后期付费。</strong> 来源说前期应优先培养能长期上场的前排、治疗、控制和主力输出 <sup class="cite"><a href="#src-1">1</a></sup>，魂石可以根据阵容需求持续购买或刷取。前期玩家手里一星、二星英雄多，折算比例低，不会让前期资源膨胀；后期玩家手里三星英雄多了，四倍折算率才真正发力，推测是在前期平滑体验、后期通过精魄兑换稀缺资源来卡付费深度。</p>
+</li>
+<li>
+<p><strong>关于三星系数是 4 而不是 3。</strong> 推测是为了拉开档差。如果用 1、2、3，三星和二星的折算差距只有 50%，玩家会觉得“差不多”。用 1、2、4，三星直接是二星的两倍，强化了“三星英雄更稀有”的认知。但这只是推测，来源里没有策划本人的解释。</p>
+</li>
+</ul>
+<h3>结论</h3>
+<p>灵魂石折算精魄的系数（1、2、4）是一个用初始星级做锚点、通过非线性跳档（三星给 4 而不是 3）来拉大稀有度感知的经典碎片回收设计。</p>
+        </div>
+      </section>
+      <section class="sec" id="sec-2">
+        <h2 class="sec-h2"><b>02</b>今日可复现玩法 · 星尘熔炉</h2>
+        <p class="oneliner">用不同稀有度碎片做熔炉配比，赌高阶材料产出</p>
+        <h3 class="sub-h">核心循环</h3>
+        <div class="prose"><p>玩家手里有不同稀有度的碎片（铜、银、金），每次往熔炉里投若干颗碎片组合，熔炉按组合的“总权重”和“稀有度方差”算产出。玩家反复做两件事：一是攒碎片（打关、开箱），二是配比投料。还想再做一次，因为投料组合有随机性，玩家会想“这次方差太高炸炉了，下次调低方差再试”，或者“这次全投金片太亏，下次混几颗铜片拉方差”。核心钩子是：同一批碎片，不同配比能产出不同材料，玩家会自发去试最优配比。</p></div>
+        <h3 class="sub-h">完整规则</h3>
+        <div class="prose"><h3>玩家动作</h3>
+<ul>
+<li><strong>投料</strong>：每回合从背包选 3~6 颗碎片投入熔炉。碎片分三档：铜（权重1）、银（权重2）、金（权重4）。</li>
+<li><strong>点火</strong>：投料后点点火，熔炉结算产出。</li>
+<li><strong>收取</strong>：把产出的材料收进背包，用于装备合成或卖钱。</li>
+</ul>
+<h3>资源与限制</h3>
+<ul>
+<li>每回合熔炉有“温度上限”，等于投料碎片权重之和。超过上限会炸炉，碎片全没。</li>
+<li>每回合熔炉有“稳定度”，等于投料碎片里最高权重减最低权重。稳定度越高，炸炉概率越大。</li>
+<li>背包碎片数量有限，打关和开箱获得，不能直接买。</li>
+</ul>
+<h3>产出规则</h3>
+<ul>
+<li>不炸炉时，产出材料数量 = 总权重 ÷ 2（向下取整），材料档位 = 投料里数量最多的那档。</li>
+<li>炸炉时，70% 概率产出废渣（权重1的垃圾材料），30% 概率什么都没有。</li>
+<li>特殊组合有额外奖励：全投同档碎片（比如 3 颗全金），稳定度为 0，必出该档材料且数量 +1。</li>
+</ul>
+<h3>胜负条件</h3>
+<ul>
+<li>单局目标：在 N 回合内，用有限碎片凑出指定数量的高阶材料。</li>
+<li>没有绝对胜负，更像是解谜：给定碎片存量，找配比让产出最大化、炸炉风险可控。</li>
+</ul></div>
+        <h3 class="sub-h">数值框架</h3>
+        <div class="prose"><p>以下均为<strong>设计值</strong>。</p>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>初始值</th>
+<th>取值范围</th>
+<th>调整方向</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>铜碎片权重</td>
+<td>1</td>
+<td>固定</td>
+<td>不动</td>
+</tr>
+<tr>
+<td>银碎片权重</td>
+<td>2</td>
+<td>1~3</td>
+<td>若银片太弱可调到3</td>
+</tr>
+<tr>
+<td>金碎片权重</td>
+<td>4</td>
+<td>3~6</td>
+<td>若金片过强调到3</td>
+</tr>
+<tr>
+<td>熔炉温度上限（每回合）</td>
+<td>12</td>
+<td>8~20</td>
+<td>想让单回合投更多料就调高</td>
+</tr>
+<tr>
+<td>炸炉概率公式</td>
+<td>稳定度 × 10%</td>
+<td>5%~20%每点稳定度</td>
+<td>想更温和用5%，更刺激用20%</td>
+</tr>
+<tr>
+<td>产出数量公式</td>
+<td>总权重 ÷ 2（向下取整）</td>
+<td>÷1.5 ~ ÷3</td>
+<td>想让产出更丰厚用÷1.5</td>
+</tr>
+<tr>
+<td>全同档额外奖励</td>
+<td>+1</td>
+<td>+0~+2</td>
+<td>若全同档太强改+0</td>
+</tr>
+<tr>
+<td>炸炉废渣概率</td>
+<td>70%</td>
+<td>50%~90%</td>
+<td>想让炸炉不那么痛调高废渣概率</td>
+</tr>
+</tbody>
+</table>
+<p><strong>关键公式</strong></p>
+<ul>
+<li>稳定度 = max(投料权重) − min(投料权重)</li>
+<li>炸炉概率 = 稳定度 × 10%（设计值，上限80%）</li>
+<li>产出数量 = floor(总权重 ÷ 2)</li>
+</ul>
+<p><strong>验证用极端组合</strong></p>
+<ul>
+<li>3 颗全金：总权重 12，稳定度 0，不炸，产出 floor(12÷2)+1 = 7 个金材料。效率最高但消耗大。</li>
+<li>1 金 + 2 铜：总权重 6，稳定度 3，炸炉概率 30%，产出 floor(6÷2) = 3 个金材料。省料但有风险。</li>
+<li>6 颗全铜：总权重 6，稳定度 0，不炸，产出 3 个铜材料。最稳但产出低档。</li>
+</ul></div>
+        <h3 class="sub-h">怎么验证可复现</h3>
+        <div class="prose"><h3>用纸面或表格验证</h3>
+<p>用一个 Excel 或 Google Sheets，建一个表：每行一个回合，列有投料组合、总权重、稳定度、炸炉概率、掷骰结果、产出。</p>
+<h3>跑几局</h3>
+<ul>
+<li>跑 3 局，每局 10 回合。</li>
+<li>第 1 局：只投全同档（保守策略）。</li>
+<li>第 2 局：只投混档（激进策略）。</li>
+<li>第 3 局：自由策略。</li>
+</ul>
+<h3>看什么指标</h3>
+<ul>
+<li><strong>产出效率</strong>：每颗碎片平均产出多少材料。如果全同档策略效率远高于混档，说明混档风险回报不平衡，要调高混档的产出或降低炸炉惩罚。</li>
+<li><strong>炸炉率</strong>：激进策略炸炉率如果超过 50%，玩家会不敢混档，要调低稳定度系数。</li>
+<li><strong>策略多样性</strong>：如果三局产出差不多，说明策略没区分度，要拉开档差。</li>
+</ul>
+<h3>通过标准</h3>
+<ul>
+<li>保守策略产出稳定但慢，激进策略产出高但波动大，自由策略能跑出不同结果。三者最终产出差距在 20% 以内，就算配比平衡。</li>
+</ul></div>
+      </section>
+      <section class="sec" id="sec-3">
+        <h2 class="sec-h2"><b>03</b>来源</h2>
+        <ol class="sources">
+        <li id="src-1"><a href="https://m.klshk96.com/mobile-guides/413.html" target="_blank" rel="noopener">小冰冰传奇多出的灵魂石有什么用-风铃游戏阁</a><span class="src-host">m.klshk96.com</span></li>
+        <li id="src-2"><a href="https://www.bilibili.com/video/av448979908" target="_blank" rel="noopener">小冰冰传奇怀旧服主流一二星英雄灵魂石微观分析_哔哩哔哩bilibili</a><span class="src-host">www.bilibili.com</span></li>
+        <li id="src-3"><a href="https://zh.moegirl.org.cn/小冰冰传奇" target="_blank" rel="noopener">小冰冰传奇 - 萌娘百科 万物皆可萌的百科全书</a><span class="src-host">zh.moegirl.org.cn</span></li>
+        <li id="src-4"><a href="https://wiki.biligame.com/xbcq" target="_blank" rel="noopener">bilibili游戏中心 - WIKI</a><span class="src-host">wiki.biligame.com</span></li>
+        <li id="src-5"><a href="https://zh.wikipedia.org/wiki/刀塔传奇" target="_blank" rel="noopener">小冰冰传奇</a><span class="src-host">zh.wikipedia.org</span></li>
+        </ol>
+      </section>
+      <div class="entry-foot">
+        <span>数值日拆 · 自动生成于 2027-01-01 00:20（北京时间） · 模型 glm-4.7</span>
+        <span>内容由自动管线基于上列公开来源生成；引自来源的数字请在原文中核对。</span>
+      </div>
+    </article>
+    <aside class="entry-side">
+      <section class="side-card">
+        <h2 class="side-h">本期数据</h2>
+        <div class="bars">
+<div class="bar-row"><span class="k">引用来源</span><span class="bar-track"><span class="bar-fill" style="width:100%"></span></span><span class="v">5</span></div>
+<div class="bar-row"><span class="k">引用角标</span><span class="bar-track"><span class="bar-fill" style="width:60%"></span></span><span class="v">15</span></div>
+<div class="bar-row"><span class="k">拆解字数</span><span class="bar-track"><span class="bar-fill" style="width:79%"></span></span><span class="v">1,437</span></div>
+<div class="bar-row"><span class="k">玩法字数</span><span class="bar-track"><span class="bar-fill" style="width:65%"></span></span><span class="v">1,478</span></div>
+        </div>
+      </section>
+      <nav class="side-card side-nav" aria-label="本页目录">
+        <h2 class="side-h">本页目录</h2>
+        <a href="#sec-1">01 今日拆解</a>
+        <a href="#sec-2">02 今日可复现玩法</a>
+        <a href="#sec-3">03 来源</a>
+      </nav>
+      <section class="side-card">
+        <h2 class="side-h">《小冰冰传奇》其它期</h2>
+        <div class="side-others">
+<a href="2026-12-30.html"><span class="so-date">2026-12-30</span><span class="so-title">魂匣抽卡次数背后的期望锚点</span></a>
+<a href="2026-12-28.html"><span class="so-date">2026-12-28</span><span class="so-title">小冰冰传奇抽卡保底区间拆解</span></a>
+<a href="2026-12-26.html"><span class="so-date">2026-12-26</span><span class="so-title">体力恢复与关卡消耗的阶梯设计</span></a>
+        </div>
+      </section>
+    </aside>
+  </div>
+</main>
+
+<footer>
+  <div class="in">
+    <span>数值日拆 · 2026</span>
+    <span><a href="../index.html#issues">往期</a> · <a href="../dex.html">图鉴</a> · <a href="../cards.html">卡牌库</a> · <a href="https://github.com/xuehai3-cyber/numeric-daily">GitHub 源码</a></span>
+    <span>内容由自动管线生成，引用数字请以来源原文为准</span>
+  </div>
+</footer>
+</body>
+</html>
