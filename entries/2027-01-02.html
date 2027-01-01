@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>列阵羁绊的触发逻辑拆解 · 数值日拆</title>
+<meta name="description" content="拆解列阵羁绊的分类触发机制与设计意图，并设计同源原创玩法">
+<meta property="og:type" content="website">
+<meta property="og:title" content="列阵羁绊的触发逻辑拆解 · 数值日拆">
+<meta property="og:description" content="拆解列阵羁绊的分类触发机制与设计意图，并设计同源原创玩法">
+<meta property="og:image" content="https://xuehai3-cyber.github.io/numeric-daily/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#191a1d">
+<link rel="stylesheet" href="../assets/g1.css">
+</head>
+<body>
+<header class="top wrap">
+  <a class="logo" href="../index.html">数值<i>日拆</i></a>
+  <nav aria-label="主导航">
+    <a href="../index.html#issues">往期</a>
+    <a href="../index.html#how">方法</a>
+    <a href="../dex.html">图鉴</a>
+    <a href="../cards.html">卡牌库</a>
+  </nav>
+  <a class="pill" href="2027-01-02.html">读最新一期 →</a>
+</header>
+
+<main class="wrap">
+  <header class="entry-head">
+    <p class="kicker">2027-01-02 · 《三国志幻想大陆》 · 羁绊与列阵</p>
+    <h1 class="entry-title">列阵羁绊的触发逻辑拆解</h1>
+    <p class="entry-sub">拆解列阵羁绊的分类触发机制与设计意图，并设计同源原创玩法</p>
+    <p class="chips"><span class="chip pink">今日玩法 · 阵眼共鸣战棋</span><span class="chip cyan">5 个来源</span><span class="chip line">自动生成</span></p>
+  </header>
+  <div class="entry-grid">
+    <article class="entry-body">
+      <section class="sec" id="sec-1">
+        <h2 class="sec-h2"><b>01</b>今日拆解 · 武将羁绊的双层触发机制</h2>
+        <div class="prose">
+<h3>摆事实与数字</h3>
+<p>《三国志幻想大陆》将武将羁绊明确分为两类：每名武将拥有1个列阵羁绊与4个普通羁绊 <sup class="cite"><a href="#src-1">1</a></sup><sup class="cite"><a href="#src-2">2</a></sup><sup class="cite"><a href="#src-5">5</a></sup>。</p>
+<p>两者的触发条件存在根本差异：</p>
+<ul>
+<li>普通羁绊：触发条件为拥有激活羁绊的武将、无论其上阵与否 <sup class="cite"><a href="#src-1">1</a></sup><sup class="cite"><a href="#src-2">2</a></sup><sup class="cite"><a href="#src-5">5</a></sup>。只要玩家卡库里有对应武将就能生效 <sup class="cite"><a href="#src-4">4</a></sup>。</li>
+<li>列阵羁绊：触发条件为上阵武将满足其对应条件时，才会在战斗时触发 <sup class="cite"><a href="#src-1">1</a></sup><sup class="cite"><a href="#src-2">2</a></sup><sup class="cite"><a href="#src-5">5</a></sup>。必须将相关武将上阵才可以 <sup class="cite"><a href="#src-4">4</a></sup>。</li>
+</ul>
+<h3>机制规律与验证</h3>
+<p>列阵羁绊在部分只需上阵1名/2名/3名武将的玩法（如黄天秘径、擂台争霸等）中，触发逻辑被进一步细分 <sup class="cite"><a href="#src-5">5</a></sup>：</p>
+<ul>
+<li>光环类武将：如曹仁要求上阵3名魏国武将。若曹仁上场且阵容符合要求，触发对应列阵羁绊；若曹仁没上场，则不触发 <sup class="cite"><a href="#src-5">5</a></sup>。</li>
+<li>两两羁绊武将（主动效果）：如庞统徐庶。在阵容符合要求的情况下，即使单独上场，也会触发主动羁绊的效果 <sup class="cite"><a href="#src-5">5</a></sup>。</li>
+<li>两两羁绊武将（需羁绊武将触发）：如祝融孟获。在阵容符合要求的情况下单独上场，列阵羁绊需要羁绊武将生效的部分不会触发（例如祝融普通攻击额外获得100怒气、孟获200点初始怒气等效果均不会触发）<sup class="cite"><a href="#src-5">5</a></sup>。</li>
+</ul>
+<p>可归纳出规律：列阵羁绊生效 = 满足上阵人数/阵营条件 + 目标武将在场 + 效果触发条件可达。来源中提到的“100怒气”、“200点初始怒气”、“血量低于30%”等具体数值 <sup class="cite"><a href="#src-5">5</a></sup> 均为依附于特定武将技能的条件判断参数。由于来源仅提供单点散落数字，只能观察到上述逻辑规律，推不出完整的数值计算公式。</p>
+<h3>策划为什么用这些数字</h3>
+<ul>
+<li>推测：引入“普通羁绊无需上阵”的机制，是为了让玩家抽到未上阵的武将也有数值收益，降低抽卡沉没成本感，从而平滑过渡前期，并利用全收集锚点拉长长期留存。</li>
+<li>推测：设定“列阵羁绊需上阵满足条件”且细分单人/多人触发逻辑，是为了构筑阵容搭配的策略卡点。例如要求“上阵3名魏国武将” <sup class="cite"><a href="#src-5">5</a></sup>，实质是限制玩家混编，强制玩家在阵营深度和单卡强度之间做权衡。</li>
+<li>推测：将庞统徐庶的主动效果设为单人可触发，而祝融孟获的联动效果单人不可触发 <sup class="cite"><a href="#src-5">5</a></sup>，是为了区分“独立作战型武将”与“高度绑定型武将”，让玩家在不同人数限制的玩法中必须思考上阵选择，制造策略锚点。</li>
+</ul>
+<p>列阵羁绊的双层设计，本质是在“阵容构建”与“单兵作战”之间建立了一道可量化的触发阀门。</p>
+<h3>结论</h3>
+<p>列阵羁绊通过“上阵条件+效果前置条件”的双重校验，将阵容搭配的策略维度从单纯凑齐人数延伸到了具体战斗场景中。</p>
+        </div>
+      </section>
+      <section class="sec" id="sec-2">
+        <h2 class="sec-h2"><b>02</b>今日可复现玩法 · 阵眼共鸣战棋</h2>
+        <p class="oneliner">在受限格子中拼凑武将触发列阵羁绊，不同羁绊逻辑影响战局解法</p>
+        <h3 class="sub-h">核心循环</h3>
+        <div class="prose"><p>玩家在有限的阵眼格中放置武将卡，系统实时判定武将间的羁绊是否满足上阵条件并高亮显示。战斗自动结算，武将羁绊提供的倍率加成会直接改变伤害与承伤数值。</p>
+<p>玩家观察结果后，进入下一轮调整：撤换武将、改变站位、引入新羁绊。因为每关的阵眼数量和敌兵特性都在变化，上一关的万能阵容在下一关可能因为少一个格子而无法触发核心羁绊。玩家需要不断尝试新组合，追求在受限条件下凑出最优的即时战力，从而获得越级通关的成就感。</p></div>
+        <h3 class="sub-h">完整规则</h3>
+        <div class="prose"><h3>玩家动作</h3>
+<ul>
+<li>选择武将卡牌放入阵眼格。</li>
+<li>查看羁绊面板，确认哪些羁绊已激活。</li>
+<li>点击开战，系统自动进行战斗结算。</li>
+</ul>
+<h3>资源与限制</h3>
+<ul>
+<li>每局战斗开放固定数量的阵眼格（例如3至5个）。只有放入阵眼格的武将才算“上阵”。</li>
+<li>武将卡分为三种属性：火、水、风。每位武将卡上标注1个列阵羁绊效果及触发条件。</li>
+<li>怒气值：武将普攻或受击获得怒气，满100释放大招（设计值）。</li>
+</ul>
+<h3>羁绊触发规则（核心机制）</h3>
+<ul>
+<li><strong>普通羁绊</strong>：玩家卡库中拥有同名武将即可激活，提供固定百分比属性加成，无论是否放入阵眼格。</li>
+<li><strong>列阵羁绊</strong>：分为光环类与联动类：</li>
+<li>光环类：需在阵眼格中放入指定数量的同属性武将。如“需上阵3名火属性武将”，达成后全场火属性武将获得增伤。</li>
+<li>联动类：需特定的两名武将同时放入阵眼格。如果阵眼格不足或仅放入一人，则只有“主动效果”生效，“联动效果”不生效。</li>
+</ul>
+<h3>胜负条件</h3>
+<ul>
+<li>击败所有敌兵即可过关。</li>
+<li>若我方武将全灭则失败，可重新调整阵容开战。</li>
+</ul></div>
+        <h3 class="sub-h">数值框架</h3>
+        <div class="prose"><p>以下均为<strong>设计值</strong>，用于原型验证。</p>
+<table>
+<thead>
+<tr>
+<th>参数名称</th>
+<th>初始值</th>
+<th>取值范围</th>
+<th>调整方向</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>阵眼格数量</td>
+<td>4</td>
+<td>3~6</td>
+<td>关卡难度越高，格子越少，限制大羁绊成型</td>
+</tr>
+<tr>
+<td>基础怒气值</td>
+<td>0</td>
+<td>0~100</td>
+<td>初始值越高，大招释放越快</td>
+</tr>
+<tr>
+<td>普攻获取怒气</td>
+<td>20</td>
+<td>10~30</td>
+<td>调控战斗节奏快慢</td>
+</tr>
+<tr>
+<td>普通羁绊加成</td>
+<td>5%攻击力</td>
+<td>3%~10%</td>
+<td>控制卡库深度的边际收益</td>
+</tr>
+<tr>
+<td>光环列阵加成</td>
+<td>15%最终伤害</td>
+<td>10%~25%</td>
+<td>衡量凑齐同色武将的额外收益</td>
+</tr>
+<tr>
+<td>联动主动效果</td>
+<td>技能伤害×1.2</td>
+<td>1.1~1.5</td>
+<td>单核武将的保底战力</td>
+</tr>
+<tr>
+<td>联动触发阈值</td>
+<td>阵眼中存在2人</td>
+<td>固定2人</td>
+<td>维持联动羁绊的绑定逻辑</td>
+</tr>
+</tbody>
+</table>
+<h3>核心公式（设计值）</h3>
+<ul>
+<li>最终伤害 = 基础攻击力 × (1 + 普通羁绊加成) × (1 + 光环列阵加成)</li>
+<li>怒气值 = 初始怒气 + 回合数 × 普攻获取怒气</li>
+</ul>
+<p><strong>设计意图</strong>：让数值呈乘法关系，促使玩家追求羁绊的叠加效果；但受限于阵眼格数量，无法全部激活，制造取舍空间。</p></div>
+        <h3 class="sub-h">怎么验证可复现</h3>
+        <div class="prose"><h3>验证方法</h3>
+<p>用纸面或Excel搭建原型，测试以下问题：</p>
+<ol>
+<li><strong>阵眼格限制是否有效</strong>：开局给4个阵眼格，设计一个需要3名火属性触发的光环羁绊，观察玩家是否会放弃该羁绊转而选择2人联动羁绊。</li>
+<li><strong>联动单人触发是否合理</strong>：放入1名联动武将，确认仅主动效果生效，观察玩家是否能理解机制并制定单兵作战策略。</li>
+<li><strong>怒气节奏验证</strong>：跑5局战斗，看大招平均在第几回合释放。若第1回合就满怒，需调低普攻获取怒气的设计值。</li>
+</ol>
+<h3>通过指标</h3>
+<ul>
+<li>玩家在3局以上的战斗中，使用了至少2种不同的阵容组合。</li>
+<li>玩家能准确说出某次失败是因为“阵眼格不够导致羁绊未激活”。</li>
+<li>战斗时长控制在5~8个回合内，没有出现一回合秒杀或无限拖延。</li>
+</ul></div>
+      </section>
+      <section class="sec" id="sec-3">
+        <h2 class="sec-h2"><b>03</b>来源</h2>
+        <ol class="sources">
+        <li id="src-1"><a href="https://wiki.biligame.com/sgzhx/%E8%8E%B7%E5%8F%96%E5%8F%8A%E5%9F%B9%E5%85%BB%E6%AD%A6%E5%B0%86%E5%A6%99%E8%AE%A1" target="_blank" rel="noopener">获取及培养武将妙计 - 三国志幻想大陆WIKI_BWIKI_哔哩哔哩</a><span class="src-host">wiki.biligame.com</span></li>
+        <li id="src-2"><a href="https://wiki.biligame.com/sgzhx/%E5%9F%BA%E7%A1%80%E8%B5%84%E6%BA%90%E8%8E%B7%E5%8F%96%E5%8F%8A%E5%9F%B9%E5%85%BB" target="_blank" rel="noopener">基础资源获取及培养 - 三国志幻想大陆WIKI_BWIKI_哔哩哔哩</a><span class="src-host">wiki.biligame.com</span></li>
+        <li id="src-3"><a href="https://jingyan.baidu.com/article/2a138328ba21f9464b134f60.html" target="_blank" rel="noopener">三国志幻想大陆怎么激活武将列阵羁绊-百度经验</a><span class="src-host">jingyan.baidu.com</span></li>
+        <li id="src-4"><a href="https://www.doyo.cn/news/75345.html" target="_blank" rel="noopener">三国志幻想大陆羁绊详解 列阵羁绊进阶玩法一览 - 逗游网</a><span class="src-host">www.doyo.cn</span></li>
+        <li id="src-5"><a href="https://www.9game.cn/news/4206889.html" target="_blank" rel="noopener">《三国志幻想大陆》列阵羁绊效果触发有门道_九游手机游戏</a><span class="src-host">www.9game.cn</span></li>
+        </ol>
+      </section>
+      <div class="entry-foot">
+        <span>数值日拆 · 自动生成于 2027-01-02 00:37（北京时间） · 模型 glm-4.7</span>
+        <span>内容由自动管线基于上列公开来源生成；引自来源的数字请在原文中核对。</span>
+      </div>
+    </article>
+    <aside class="entry-side">
+      <section class="side-card">
+        <h2 class="side-h">本期数据</h2>
+        <div class="bars">
+<div class="bar-row"><span class="k">引用来源</span><span class="bar-track"><span class="bar-fill" style="width:100%"></span></span><span class="v">5</span></div>
+<div class="bar-row"><span class="k">引用角标</span><span class="bar-track"><span class="bar-fill" style="width:72%"></span></span><span class="v">18</span></div>
+<div class="bar-row"><span class="k">拆解字数</span><span class="bar-track"><span class="bar-fill" style="width:56%"></span></span><span class="v">1,024</span></div>
+<div class="bar-row"><span class="k">玩法字数</span><span class="bar-track"><span class="bar-fill" style="width:58%"></span></span><span class="v">1,312</span></div>
+        </div>
+      </section>
+      <nav class="side-card side-nav" aria-label="本页目录">
+        <h2 class="side-h">本页目录</h2>
+        <a href="#sec-1">01 今日拆解</a>
+        <a href="#sec-2">02 今日可复现玩法</a>
+        <a href="#sec-3">03 来源</a>
+      </nav>
+      <section class="side-card">
+        <h2 class="side-h">《三国志幻想大陆》其它期</h2>
+        <div class="side-others">
+<a href="2026-12-31.html"><span class="so-date">2026-12-31</span><span class="so-title">灵宠升星碎片边际收益拆解</span></a>
+<a href="2026-12-29.html"><span class="so-date">2026-12-29</span><span class="so-title">三幻神兵气势机制拆解与节奏原型</span></a>
+<a href="2026-12-27.html"><span class="so-date">2026-12-27</span><span class="so-title">将魂录抗灭数值拆解</span></a>
+<a href="2026-12-25.html"><span class="so-date">2026-12-25</span><span class="so-title">拆武将升星与进阶的分层卡点</span></a>
+        </div>
+      </section>
+    </aside>
+  </div>
+</main>
+
+<footer>
+  <div class="in">
+    <span>数值日拆 · 2026</span>
+    <span><a href="../index.html#issues">往期</a> · <a href="../dex.html">图鉴</a> · <a href="../cards.html">卡牌库</a> · <a href="https://github.com/xuehai3-cyber/numeric-daily">GitHub 源码</a></span>
+    <span>内容由自动管线生成，引用数字请以来源原文为准</span>
+  </div>
+</footer>
+</body>
+</html>
